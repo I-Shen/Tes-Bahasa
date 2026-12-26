@@ -1,0 +1,489 @@
+{
+  "metadata": {
+    "track": "zh",
+    "version": "3.0.0",
+    "standards": [
+      "CLEC Official Chinese Proficiency Grading Standards for International Chinese Language Education (HSK 3.0 三等九级)",
+      "Three Stages (Elementary 1-3, Intermediate 4-6, Advanced 7-9)",
+      "Four Dimensions: Syllables, Hanzi (Recognition & Handwriting), Vocabulary, Grammar Points"
+    ],
+    "pedagogy": "Zero-Jargon Indonesian Logic Bridge + Component Mnemonics + Pinyin CBT Homophone Protection"
+  },
+  "hsk30_official_quotas": [
+    {
+      "level": 1,
+      "stage": "Elementary (初等 - Tahap Dasar)",
+      "elo_min": 800,
+      "elo_max": 979,
+      "syllables_cum": 269,
+      "hanzi_recog_cum": 300,
+      "hanzi_write_cum": 100,
+      "vocab_cum": 500,
+      "grammar_cum": 48,
+      "speaking_req": "Pelafalan 4 nada dasar & sapaan harian",
+      "can_do_id": "Memahami kalimat sangat pendek tentang diri sendiri, angka, waktu, harga makanan, dan aktivitas harian dasar."
+    },
+    {
+      "level": 2,
+      "stage": "Elementary (初等 - Tahap Dasar)",
+      "elo_min": 980,
+      "elo_max": 1139,
+      "syllables_cum": 468,
+      "hanzi_recog_cum": 600,
+      "hanzi_write_cum": 200,
+      "vocab_cum": 1272,
+      "grammar_cum": 129,
+      "speaking_req": "Tanya-jawab situasi rutin (transportasi, belanja, cuaca)",
+      "can_do_id": "Menyusun kalimat dengan urutan Subjek + Waktu + Lokasi + Aksi secara natural dan membaca paragraf pendek sehari-hari."
+    },
+    {
+      "level": 3,
+      "stage": "Elementary (初等 - Tahap Dasar)",
+      "elo_min": 1140,
+      "elo_max": 1289,
+      "syllables_cum": 608,
+      "hanzi_recog_cum": 900,
+      "hanzi_write_cum": 300,
+      "vocab_cum": 2245,
+      "grammar_cum": 210,
+      "speaking_req": "Wajib Ujian Lisan Terintegrasi (HSKK Dasar)",
+      "can_do_id": "Membaca teks Hanzi utuh tanpa bantuan Pinyin, menyelesaikan urusan kampus/perjalanan di Tiongkok, dan menulis paragraf rencana."
+    },
+    {
+      "level": 4,
+      "stage": "Intermediate (中等 - Tahap Menengah)",
+      "elo_min": 1290,
+      "elo_max": 1419,
+      "syllables_cum": 724,
+      "hanzi_recog_cum": 1200,
+      "hanzi_write_cum": 400,
+      "vocab_cum": 3245,
+      "grammar_cum": 286,
+      "speaking_req": "Wajib Ujian Lisan Terintegrasi (HSKK Menengah)",
+      "can_do_id": "Berdiskusi lancar mengenai topik sosial, budaya, dan pekerjaan serta merangkum cerita dengan kata penghubung sebab-akibat."
+    },
+    {
+      "level": 5,
+      "stage": "Intermediate (中等 - Tahap Menengah)",
+      "elo_min": 1420,
+      "elo_max": 1549,
+      "syllables_cum": 822,
+      "hanzi_recog_cum": 1500,
+      "hanzi_write_cum": 500,
+      "vocab_cum": 4316,
+      "grammar_cum": 357,
+      "speaking_req": "Wajib HSKK Menengah (Pidato Pendek 2 Menit)",
+      "can_do_id": "Membaca berita surat kabar Mandarin, memahami acara TV/film populer, dan menyampaikan pendapat terstruktur secara lisan maupun tertulis."
+    },
+    {
+      "level": 6,
+      "stage": "Intermediate (中等 - Tahap Menengah)",
+      "elo_min": 1550,
+      "elo_max": 1679,
+      "syllables_cum": 908,
+      "hanzi_recog_cum": 1800,
+      "hanzi_write_cum": 600,
+      "vocab_cum": 5456,
+      "grammar_cum": 424,
+      "speaking_req": "Wajib HSKK Menengah-Tinggi",
+      "can_do_id": "Memahami artikel opini dan laporan profesional dengan mudah serta meringkas argumen panjang dalam bahasa Mandarin formal."
+    },
+    {
+      "level": 7,
+      "stage": "Advanced (高等 - Tahap Mahir 7-9)",
+      "elo_min": 1680,
+      "elo_max": 1799,
+      "syllables_cum": 1110,
+      "hanzi_recog_cum": 3000,
+      "hanzi_write_cum": 1200,
+      "vocab_cum": 11092,
+      "grammar_cum": 572,
+      "speaking_req": "Ujian Terintegrasi HSK 7-9 (Termasuk Terjemahan & Debat Lisan)",
+      "can_do_id": "Mengikuti perkuliahan universitas di Tiongkok, membaca literatur akademik lintas bidang, dan melakukan terjemahan akurat."
+    },
+    {
+      "level": 8,
+      "stage": "Advanced (高等 - Tahap Mahir 7-9)",
+      "elo_min": 1800,
+      "elo_max": 1929,
+      "syllables_cum": 1110,
+      "hanzi_recog_cum": 3000,
+      "hanzi_write_cum": 1200,
+      "vocab_cum": 11092,
+      "grammar_cum": 572,
+      "speaking_req": "Ujian Terintegrasi HSK 7-9 (Presentasi Profesional)",
+      "can_do_id": "Menulis makalah riset, memahami idiom empat karakter (Chengyu) dalam konteks formal, dan bernegosiasi profesional."
+    },
+    {
+      "level": 9,
+      "stage": "Advanced (高等 - Tahap Mahir 7-9)",
+      "elo_min": 1930,
+      "elo_max": 2200,
+      "syllables_cum": 1110,
+      "hanzi_recog_cum": 3000,
+      "hanzi_write_cum": 1200,
+      "vocab_cum": 11092,
+      "grammar_cum": 572,
+      "speaking_req": "Penguasaan Penuh Akademik & Diplomatik",
+      "can_do_id": "Menguasai penuh ragam bahasa akademik, sastra modern, dan komunikasi lintas budaya setara profesional terdidik."
+    }
+  ],
+  "rubrics": {
+    "clec_hsk30": {
+      "passing_score": "180 / 300 (Listening 100 + Reading 100 + Writing 100)",
+      "criteria": [
+        {
+          "id": "hanzi_orthography",
+          "name": "Ketepatan Pilihan Huruf Hanzi",
+          "layman_desc": "Bebas dari salah pilih huruf mirip atau salah ketik Pinyin (seperti 买 membeli vs 卖 menjual, 明 besok vs 名 nama)."
+        },
+        {
+          "id": "word_order_syntax",
+          "name": "Urutan Waktu, Lokasi, dan Aksi",
+          "layman_desc": "Keterangan waktu dan tempat diletakkan sebelum kata kerja (bukan di ujung kalimat seperti bahasa Indonesia)."
+        },
+        {
+          "id": "syllabus_connectors",
+          "name": "Kata Penghubung Resmi Silabus CLEC",
+          "layman_desc": "Menggunakan pola urutan dan alasan sesuai target level (misal 先……然后……, 虽然……但是……, 打算)."
+        },
+        {
+          "id": "natural_completeness",
+          "name": "Kelengkapan Makna & Kelancaran",
+          "layman_desc": "Menjawab seluruh instruksi soal dengan jumlah karakter mencukupi dan mudah dipahami penutur asli."
+        }
+      ]
+    }
+  },
+  "error_tags_catalog": [
+    {
+      "tag": "zh_time_place_order",
+      "label": "Urutan Subjek + Waktu + Lokasi Sebelum Kata Kerja",
+      "target_tab": "grammar",
+      "layman_fix": "Taruh 'kapan' dan 'di mana' tepat sesudah subjek, sebelum kata kerja aksinya."
+    },
+    {
+      "tag": "zh_homophone_typo",
+      "label": "Pembedaan Hanzi Kembar Saat Ketik Pinyin CBT (买/卖, 明/名, 在/再)",
+      "target_tab": "srs",
+      "layman_fix": "Perhatikan komponen pembeda huruf (misal tanda 十 di atas 卖 menjual) sebelum menekan spasi di keyboard Pinyin."
+    },
+    {
+      "tag": "zh_sequence_connector",
+      "label": "Penghubung Urutan Rencana (先……然后…… & 打算)",
+      "target_tab": "writing",
+      "layman_fix": "Gunakan 先 [aksi 1]，然后 [aksi 2] untuk menceritakan urutan kegiatan secara rapi."
+    },
+    {
+      "tag": "zh_no_pinyin_reading",
+      "label": "Membaca Konteks Paragraf HSK 3 Tanpa Bantuan Pinyin",
+      "target_tab": "reading",
+      "layman_fix": "Tangkap penanda waktu (原来 dulu vs 现在 sekarang) dan kata pembalik (其实 sebenarnya, 反而 malah)."
+    },
+    {
+      "tag": "zh_listening_schedule",
+      "label": "Menangkap Perubahan Waktu & Alasan di Listening HSK",
+      "target_tab": "listening",
+      "layman_fix": "Perhatikan kalimat kedua pembicara saat ada kata penolakan halus atau pengalihan waktu (上午 pagi vs 下午 sore)."
+    }
+  ],
+  "micro_units": [
+    {
+      "unit_code": "HSK3-L2.06",
+      "hsk_level": 2,
+      "elo_target": 1120,
+      "module_type": "Struktur Kalimat & Hanzi • Estimasi 10 menit",
+      "title": "Urutan Subjek + Waktu + Lokasi serta Membedakan Huruf Kembar 买 dan 卖",
+      "description": "Panduan logis bagi penutur Indonesia disertai Pinyin, audio pelafalan, dan pembeda komponen huruf agar bebas salah pilih saat mengetik di ujian komputer HSK.",
+      "target_tab": "grammar"
+    },
+    {
+      "unit_code": "HSK3-L3.02",
+      "hsk_level": 3,
+      "elo_target": 1220,
+      "module_type": "Reading Tanpa Pinyin & Speaking • Estimasi 12 menit",
+      "title": "Pola Rencana 先……然后…… dan Pemahaman Teks Perbandingan Waktu",
+      "description": "Latihan transisi wajib menuju HSK 3.0 Level 3: membaca paragraf Hanzi murni dan menyusun cerita lisan 3 kalimat.",
+      "target_tab": "reading"
+    }
+  ],
+  "srs_cards": [
+    {
+      "card_id": "zh_hsk_001",
+      "track": "zh",
+      "cefr": "HSK 2",
+      "level_tag": "HSK 3.0 Level 2 • Kosakata Inti",
+      "word": "休息",
+      "pronunciation": "xiū xi  (Nada 1 Datar + Netral)",
+      "tts_text": "休息。你工作太累了，应该在家好好休息。",
+      "example": "你工作太累了，应该在家好好休息。 (Nǐ gōngzuò tài lèi le, yīnggāi zài jiā hǎohǎo xiūxi.)",
+      "meaning_id": "Beristirahat",
+      "layman_note": "Cara ingat komponen huruf 休: gabungan 亻(orang) di kiri + 木 (pohon) di kanan -> orang bersandar di pohon untuk beristirahat.",
+      "error_tag": "zh_no_pinyin_reading"
+    },
+    {
+      "card_id": "zh_hsk_002",
+      "track": "zh",
+      "cefr": "HSK 2",
+      "level_tag": "HSK 3.0 Level 2 • Jebakan Ketik CBT",
+      "word": "卖 vs 买",
+      "pronunciation": "mài (Nada 4 Tegas) vs mǎi (Nada 3 Ayun)",
+      "tts_text": "卖，买。这家商店不卖水果，我得去超市买。",
+      "example": "这家商店不卖水果，我得去超市买。 (Zhè jiā shāngdiàn bù mài shuǐguǒ, wǒ děi qù chāoshì mǎi.)",
+      "meaning_id": "卖 = Menjual  |  买 = Membeli",
+      "layman_note": "Lihat bagian atas hurufnya: 卖 (menjual) memiliki tanda tambah 十 di atas kepala (punya stok barang lebih untuk dijual), sedangkan 买 (membeli) bagian atasnya polos.",
+      "error_tag": "zh_homophone_typo"
+    },
+    {
+      "card_id": "zh_hsk_003",
+      "track": "zh",
+      "cefr": "HSK 3",
+      "level_tag": "HSK 3.0 Level 3 • Penghubung Urutan",
+      "word": "先……然后……",
+      "pronunciation": "xiān ... ránhòu ...",
+      "tts_text": "先，然后。我先做完作业，然后去打篮球。",
+      "example": "我先做完作业，然后去打篮球。 (Wǒ xiān zuòwán zuòyè, ránhòu qù dǎ lánqiú.)",
+      "meaning_id": "Terlebih dahulu ..., kemudian/lalu ...",
+      "layman_note": "Pola wajib dikuasai untuk menceritakan urutan rencana di ujian Speaking dan Writing HSK 3.",
+      "error_tag": "zh_sequence_connector"
+    },
+    {
+      "card_id": "zh_hsk_004",
+      "track": "zh",
+      "cefr": "HSK 2",
+      "level_tag": "HSK 3.0 Level 2-3 • Rencana & Niat",
+      "word": "打算",
+      "pronunciation": "dǎ suàn  (Nada 3 + Nada 4)",
+      "tts_text": "打算。下个星期我打算去北京旅行。",
+      "example": "下个星期我打算去北京旅行。 (Xià ge xīngqī wǒ dǎsuàn qù Běijīng lǚxíng.)",
+      "meaning_id": "Berencana (untuk melakukan sesuatu)",
+      "layman_note": "Letakkan langsung sebelum kata kerja aksi: 我打算学习... (Saya berencana belajar...). Komponen 扌(tangan) + 算 (menghitung rencana).",
+      "error_tag": "zh_sequence_connector"
+    },
+    {
+      "card_id": "zh_hsk_005",
+      "track": "zh",
+      "cefr": "HSK 2",
+      "level_tag": "HSK 3.0 Level 2 • Jebakan Homofon Ketik",
+      "word": "再 vs 在",
+      "pronunciation": "zài (keduanya dibaca Nada 4 zài)",
+      "tts_text": "在，再。我现在在图书馆，下午再去超市。",
+      "example": "我现在在图书馆，下午再去超市。 (Wǒ xiànzài zài túshūguǎn, xiàwǔ zài qù chāoshì.)",
+      "meaning_id": "在 = sedang berada di (lokasi)  |  再 = lagi / nanti baru (urutan waktu)",
+      "layman_note": "Ingat komponen 土 (tanah) di dalam 在 -> berhubungan dengan tempat/lokasi berpijak. Sedangkan 再 dipakai untuk 'nanti/lagi' (seperti di 再见 sampai jumpa lagi).",
+      "error_tag": "zh_homophone_typo"
+    },
+    {
+      "card_id": "zh_hsk_006",
+      "track": "zh",
+      "cefr": "HSK 3",
+      "level_tag": "HSK 3.0 Level 3 • Kosakata Akademik Harian",
+      "word": "复习",
+      "pronunciation": "fù xí  (Nada 4 + Nada 2 Naik)",
+      "tts_text": "复习。考试以前我每天复习一个小时的汉语生词。",
+      "example": "考试以前我每天复习一个小时的汉语生词。 (Kǎoshì yǐqián wǒ měitiān fùxí yí ge xiǎoshí de Hànyǔ shēngcí.)",
+      "meaning_id": "Mengulang pelajaran / me-review materi",
+      "layman_note": "Pasangan akrab dari 学习 (xuéxí = belajar hal baru). 复 berarti kembali/ulang, 习 berarti berlatih.",
+      "error_tag": "zh_no_pinyin_reading"
+    }
+  ],
+  "grammar_lessons": [
+    {
+      "lesson_id": "zh_gram_01",
+      "cefr": "HSK 2-3",
+      "elo_difficulty": 1150,
+      "error_tag": "zh_time_place_order",
+      "title": "Aturan Emas Urutan Waktu & Tempat dalam Bahasa Mandarin",
+      "intro": "Dalam bahasa Indonesia kita terbiasa menaruh waktu dan tempat di paling belakang: \"Saya membeli buku di toko kemarin.\" Jika urutan itu diterjemahkan mentah ke Mandarin, kalimatnya langsung salah di ujian HSK.",
+      "rule_title": "Rumus Tetap Bahasa Mandarin (Mudah Diingat):",
+      "rule_body": "Siapa (Subjek) + Kapan (Waktu) + Di/Ke Mana (Lokasi) + Melakukan Apa (Aksi).",
+      "wrong_example": "我买书在商店昨天。 (Urutan Indonesia)",
+      "right_example": "我昨天去商店买书。 (Wǒ zuótiān qù shāngdiàn mǎi shū.)",
+      "check_prompt": "Pilih kalimat Mandarin yang benar untuk arti: \"Besok saya belajar bahasa Mandarin di perpustakaan\" (tanpa salah pilih Hanzi):",
+      "options": [
+        {
+          "text": "我明天在图书馆学习中文。 (Wǒ míngtiān zài túshūguǎn xuéxí Zhōngwén.)",
+          "ok": true,
+          "why": "Tepat: Subjek (我) + Waktu (明天 besok) + Lokasi (在图书馆 di perpustakaan) + Aksi (学习中文)."
+        },
+        {
+          "text": "我学习中文在图书馆明天。",
+          "ok": false,
+          "why": "Keterangan tempat (在图书馆) dan waktu (明天) tidak boleh ditaruh di belakang objek seperti bahasa Indonesia."
+        },
+        {
+          "text": "我名天在图书馆学习中文。",
+          "ok": false,
+          "why": "Salah pilih Hanzi saat mengetik \"mingtian\": 名 artinya nama, seharusnya 明 (míng = matahari 日 + bulan 月 = terang/besok)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "zh_gram_02",
+      "cefr": "HSK 3",
+      "elo_difficulty": 1240,
+      "error_tag": "zh_sequence_connector",
+      "title": "Menghubungkan Dua Rencana Berurutan dengan 先……然后……",
+      "intro": "Saat ujian Writing dan Speaking HSK 3, kalimat pendek yang terputus-putus membuat nilai kelancaran tertahan di level dasar. Gunakan pasangan penghubung urutan agar kalimatmu langsung terdengar rapi.",
+      "rule_title": "Pola Praktis Bebas Jargon:",
+      "rule_body": "Taruh 先 (xiān = dulu/terlebih dahulu) sesudah subjek pada kegiatan pertama, lalu buka kegiatan kedua dengan 然后 (ránhòu = kemudian/setelah itu).",
+      "wrong_example": "先我吃饭，然后我去学校。 (先 terbalik di depan subjek 我)",
+      "right_example": "我先吃早饭，然后去学校图书馆。 (Wǒ xiān chī zǎofàn, ránhòu qù xuéxiào túshūguǎn.)",
+      "check_prompt": "Manakah kalimat HSK 3 yang menempatkan kata 先 dan 然后 dengan benar?",
+      "options": [
+        {
+          "text": "我星期六先跑步半个小时，然后回家复习生词。",
+          "ok": true,
+          "why": "Tepat! Subjek + Waktu (我星期六) muncul lebih dulu, diikuti 先 + aksi 1, lalu 然后 + aksi 2."
+        },
+        {
+          "text": "先我星期六跑步半个小时，回家然后复习生词。",
+          "ok": false,
+          "why": "Kata 先 harus berada sesudah subjek/waktu (我星期六先...), dan 然后 harus berada di awal klausa kedua."
+        },
+        {
+          "text": "我星期六先跑步半个小时，虽然回家复习生词。",
+          "ok": false,
+          "why": "虽然 berarti 'meskipun', bukan kata penghubung urutan kegiatan."
+        }
+      ]
+    }
+  ],
+  "listening_exercises": [
+    {
+      "exercise_id": "zh_list_01",
+      "cefr": "HSK 2-3",
+      "elo_difficulty": 1160,
+      "error_tag": "zh_listening_schedule",
+      "badge": "CLEC HSK 3.0 Level 2-3 Listening • Offline CPU TTS",
+      "title": "Dialog Singkat Perubahan Jadwal Belajar Akhir Pekan",
+      "audio_script": "星期六上午我们去超市买东西，好吗？ 上午我要去学校图书馆练习汉语口语，下午再去吧。",
+      "duration_sec": 16,
+      "question": "Ke mana pembicara wanita akan pergi pada Sabtu pagi?",
+      "options": [
+        { "text": "Ke toko buku dekat stasiun kereta.", "ok": false },
+        { "text": "Ke perpustakaan kampus untuk berlatih ujian lisan.", "ok": true },
+        { "text": "Tetap di rumah sepanjang pagi karena hujan.", "ok": false }
+      ],
+      "transcript_html": "<span class=\"hanzi-text\"><strong>男：</strong>星期六上午我们去超市买东西，好吗？ (Xīngqīliù shàngwǔ wǒmen qù chāoshì mǎi dōngxi, hǎo ma?)<br/><strong>女：</strong>上午我要去学校图书馆练习汉语口语，下午再去吧。 (Shàngwǔ wǒ yào qù xuéxiào túshūguǎn liànxí Hànyǔ kǒuyǔ, xiàwǔ zài qù ba.)</span><br/><span class=\"text-muted\">Arti: Sabtu pagi ia harus ke perpustakaan sekolah berlatih bicara Mandarin (口语 kǒuyǔ), dan mengajak ke supermarket sore harinya.</span>"
+    }
+  ],
+  "reading_exercises": [
+    {
+      "exercise_id": "zh_read_01",
+      "cefr": "HSK 3",
+      "elo_difficulty": 1230,
+      "error_tag": "zh_no_pinyin_reading",
+      "meta": "HSK 3.0 Level 3 Reading • Transisi Baca Tanpa Pinyin",
+      "title": "周末的学习习惯 (Kebiasaan Belajar Akhir Pekan)",
+      "paragraphs": [
+        "[1] 很多人到了周末喜欢睡到中午，觉得这样才是休息。其实，如果睡得太多，星期一上班或者上课的时候反而更容易觉得累。",
+        "[2] 我每个星期六早上都会先去公园跑步半个小时，然后回家吃早饭、复习一个小时的汉语生词。下午我就可以放心地跟朋友去看电影了。"
+      ],
+      "gloss_html": "<strong>其实 (qíshí)</strong> = sebenarnya • <strong>反而 (fǎn'ér)</strong> = malah/sebaliknya • <strong>复习 (fùxí)</strong> = mengulang pelajaran • <strong>生词 (shēngcí)</strong> = kosakata baru.",
+      "question": "Apa yang dilakukan penulis setiap Sabtu pagi sebelum pulang sarapan dan mengulang kosakata Mandarin?",
+      "options": [
+        { "text": "Tidur sampai tengah hari supaya tidak lelah di hari Senin.", "ok": false },
+        { "text": "Pergi berlari di taman selama setengah jam (跑步半个小时).", "ok": true },
+        { "text": "Menonton film bersama teman-temannya.", "ok": false }
+      ],
+      "explanation": "Paragraf 2 menyebutkan pola \"先……然后……\": terlebih dahulu pergi berlari di taman setengah jam (先去公园跑步半个小时), lalu pulang sarapan dan mengulang kosakata."
+    }
+  ],
+  "writing_prompts": [
+    {
+      "prompt_id": "zh_writ_01",
+      "cefr": "HSK 2-3",
+      "badge": "CLEC HSK 3.0 Level 2-3 • Penyusunan Kalimat & Terjemahan",
+      "prompt": "Tulis 2-3 kalimat dalam bahasa Mandarin tentang apa yang kamu lakukan kemarin dan rencanamu belajar besok. (Jika lupa 1 kata Hanzi, boleh ketik bahasa Indonesia dulu untuk dibantu AI).",
+      "sample_input": "我昨天在家休息得很好，terus pergi 卖水果。明天我打算在图书馆复习中文。",
+      "target_vocab": ["然后去", "买水果", "打算", "复习"]
+    }
+  ],
+  "speaking_prompts": [
+    {
+      "prompt_id": "zh_spk_01",
+      "cefr": "HSK 3",
+      "tag": "HSK 3.0 Level 3 Integrated Speaking (Wajib Mulai Level 3)",
+      "prompt": "请用中文介绍一下你每天是怎么学习外语的。(Ceritakan dalam 3-4 kalimat Mandarin bagaimana cara kamu belajar bahasa asing setiap hari).",
+      "model_answer": "我每天早上先听十分钟汉语录音，然后大声跟读三次，晚上再复习今天学过的生词。"
+    }
+  ],
+  "mock_exams": {
+    "hsk3": {
+      "exam_id": "hsk3",
+      "track": "zh",
+      "title": "CLEC HSK 3.0 Level 3 CBT — Official Simulation",
+      "short_meta": "4 Soal Multi-Seksi • 15 Menit • Tanpa Pinyin + Listening Sekali Putar",
+      "duration_sec": 900,
+      "questions": [
+        {
+          "q_id": "hsk3_q1",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "zh_no_pinyin_reading",
+          "header": "HSK 3.0 Reading • Pemahaman Konteks Tanpa Pinyin",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p class=\"text-base\">小李原来在一家银行工作，虽然工资不错，但是每天加班到很晚。上个月他换了一份中学老师的工作，现在每天下午五点就能回家陪孩子。</p>",
+          "prompt": "1. 根据这段话，小李现在的工作怎么样？",
+          "options": [
+            "每天都要加班到很晚。",
+            "下午五点就可以下班回家。",
+            "在银行里教别人用电脑。"
+          ],
+          "correct": 1,
+          "explain": "Kalimat kedua menjelaskan bahwa setelah pindah kerja menjadi guru sekolah menengah bulan lalu, sekarang (现在) jam 5 sore ia sudah bisa pulang menemani anaknya."
+        },
+        {
+          "q_id": "hsk3_q2",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "zh_homophone_typo",
+          "header": "HSK 3.0 Reading • Ketepatan Pilihan Kata & Hanzi Kontekstual",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p class=\"text-base\">Pilih kalimat yang seluruh huruf Hanzi dan urutan keterangannya 100% tepat menurut standar ujian tulis komputer CLEC HSK 3.0:</p>",
+          "prompt": "2. 请选出完全正确的一句话：",
+          "options": [
+            "妈妈昨天去超市卖了很多新鲜苹果回家吃。",
+            "我今天先在房间做完作业，下午再去书店买词典。",
+            "我们打算学习汉语在学校图书馆明天上午。"
+          ],
+          "correct": 1,
+          "explain": "Pilihan B memakai 在房间 (di kamar) dan 再去 (baru pergi) serta 买 (membeli) secara tepat. Pilihan A salah memakai 卖 (menjual) padahal membeli apel untuk dimakan di rumah; pilihan C salah urutan waktu & tempat di akhir kalimat."
+        },
+        {
+          "q_id": "hsk3_q3",
+          "type": "mcq",
+          "skill": "listening",
+          "error_tag": "zh_listening_schedule",
+          "header": "HSK 3.0 Listening • Audio Sekali Putar",
+          "audio": true,
+          "audio_script": "现在已经下午四点半了，我们坐出租车去机场吧？ 下午五点路上最容易堵车，还是坐地铁去更准时。",
+          "stimulus_html": "<p class=\"text-muted text-xs\">请听录音（仅播放一遍），然后选择正确答案。</p>",
+          "prompt": "3. 男的为什么建议坐地铁去机场？",
+          "options": [
+            "下午五点路上容易堵车，坐地铁更准时。",
+            "他今天忘了带开车的驾照。",
+            "机场离他们家只有五百米远。"
+          ],
+          "correct": 0,
+          "explain": "Pada pukul 5 sore jalanan paling rawan macet (堵车 dǔchē), sehingga naik MRT (地铁 dìtiě) jauh lebih tepat waktu (更准时 gèng zhǔnshí)."
+        },
+        {
+          "q_id": "hsk3_q4",
+          "type": "text",
+          "skill": "writing",
+          "error_tag": "zh_sequence_connector",
+          "header": "HSK 3.0 Level 3 Writing • Menyusun Paragraf Rencana (Hanzi)",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p class=\"hanzi-text\">请用“先……然后……”和“打算”写出两到三句话，介绍你下个星期的学习或者旅行计划。（不少于35个汉字）</p>",
+          "prompt": "4. Ketik jawaban Hanzi Anda tanpa bantuan Pinyin (minimal 35 karakter Hanzi):",
+          "explain": "Memeriksa ketepatan penggunaan kata 打算 (berencana), penghubung urutan 先……然后……, urutan Waktu + Lokasi + Aksi, serta ketepatan huruf Hanzi."
+        }
+      ]
+    }
+  }
+}

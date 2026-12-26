@@ -1,0 +1,579 @@
+{
+  "metadata": {
+    "track": "en",
+    "version": "3.0.0",
+    "standards": [
+      "CEFR Companion Volume (A1-C2)",
+      "ETS TOEFL iBT Official 2026 Format (Band 1.0-6.0 + 0-120 Legacy Scale)",
+      "IELTS Academic Public Band Descriptors (Band 0-9.0)",
+      "Averil Coxhead Academic Word List (AWL Sublists 1-10)"
+    ],
+    "pedagogy": "Zero-Jargon Layman Indonesian Bridge + Code-Switching Rescue"
+  },
+  "cefr_elo_bands": [
+    {
+      "cefr": "A1",
+      "elo_min": 800,
+      "elo_max": 999,
+      "toefl_2026_band": "1.0 - 1.5",
+      "toefl_legacy_120": "0 - 15",
+      "ielts_band": "2.0 - 2.5",
+      "can_do_id": "Memahami ungkapan harian dasar, memperkenalkan diri, dan menangkap informasi sederhana jika lawan bicara berbicara pelan."
+    },
+    {
+      "cefr": "A2",
+      "elo_min": 1000,
+      "elo_max": 1149,
+      "toefl_2026_band": "2.0 - 2.5",
+      "toefl_legacy_120": "16 - 37",
+      "ielts_band": "3.0 - 3.5",
+      "can_do_id": "Menjelaskan rutinitas sehari-hari, kebutuhan langsung, pengumuman singkat kampus/kantor, dan bertukar pesan pendek."
+    },
+    {
+      "cefr": "B1",
+      "elo_min": 1150,
+      "elo_max": 1299,
+      "toefl_2026_band": "3.0",
+      "toefl_legacy_120": "38 - 50",
+      "ielts_band": "4.0 - 5.0",
+      "can_do_id": "Menangkap inti pembicaraan standar tentang kuliah/pekerjaan serta menulis pendapat sederhana dengan alasan berurutan."
+    },
+    {
+      "cefr": "B1+",
+      "elo_min": 1300,
+      "elo_max": 1399,
+      "toefl_2026_band": "3.5",
+      "toefl_legacy_120": "51 - 65",
+      "ielts_band": "5.5",
+      "can_do_id": "Mampu menyusun paragraf argumen terstruktur, memahami pengumuman akademik kampus, dan menjelaskan alasan pro-kontra."
+    },
+    {
+      "cefr": "B2",
+      "elo_min": 1400,
+      "elo_max": 1549,
+      "toefl_2026_band": "4.0 - 4.5",
+      "toefl_legacy_120": "66 - 94",
+      "ielts_band": "6.0 - 6.5",
+      "can_do_id": "Memahami ide utama teks akademik padat, berdiskusi lancar tanpa jeda mencari kata dasar, dan menulis esai analitis yang rapi."
+    },
+    {
+      "cefr": "C1",
+      "elo_min": 1550,
+      "elo_max": 1699,
+      "toefl_2026_band": "5.0 - 5.5",
+      "toefl_legacy_120": "95 - 113",
+      "ielts_band": "7.0 - 8.0",
+      "can_do_id": "Memahami artikel riset panjang beserta makna tersiratnya serta menyampaikan argumen akademik kompleks secara luwes dan presisi."
+    },
+    {
+      "cefr": "C2",
+      "elo_min": 1700,
+      "elo_max": 2200,
+      "toefl_2026_band": "6.0",
+      "toefl_legacy_120": "114 - 120",
+      "ielts_band": "8.5 - 9.0",
+      "can_do_id": "Menguasai nuansa makna halus, sintesis lintas sumber akademik tingkat doktoral, dan ekspresi spontan setara penutur ahli."
+    }
+  ],
+  "rubrics": {
+    "toefl_ibt_2026": {
+      "scale_band": [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0],
+      "band_to_120": {
+        "1.0": 6,
+        "1.5": 12,
+        "2.0": 22,
+        "2.5": 33,
+        "3.0": 45,
+        "3.5": 59,
+        "4.0": 74,
+        "4.5": 86,
+        "5.0": 100,
+        "5.5": 110,
+        "6.0": 118
+      },
+      "criteria": [
+        {
+          "id": "relevance_elaboration",
+          "name": "Ketajaman & Pengembangan Alasan",
+          "official": "Relevance & Contribution Elaboration",
+          "layman_desc": "Apakah jawaban langsung menjawab pertanyaan dosen/prompt dengan contoh nyata yang masuk akal, bukan berputar-putar?"
+        },
+        {
+          "id": "organization_flow",
+          "name": "Kerapian Urutan Kalimat",
+          "official": "Organization & Discourse Flow",
+          "layman_desc": "Apakah perpindahan dari kalimat pendapat ke alasan dan contoh terasa mulus dengan kata penghubung yang pas?"
+        },
+        {
+          "id": "lexical_precision",
+          "name": "Pilihan Kata Akademik",
+          "official": "Lexical Appropriateness & Variety",
+          "layman_desc": "Apakah kata yang dipilih terdengar natural untuk suasana kampus/kerja tanpa mengulang kata dasar yang sama terus-menerus?"
+        },
+        {
+          "id": "sentence_control",
+          "name": "Ketepatan Bentuk Kalimat",
+          "official": "Syntactic Variety & Control",
+          "layman_desc": "Apakah pasangan subjek dan kata kerjanya cocok serta bebas dari terjemahan mentah kata per kata bahasa Indonesia?"
+        }
+      ]
+    },
+    "ielts_academic": {
+      "scale_band": "0.0 - 9.0 (kelipatan 0.5)",
+      "criteria": [
+        {
+          "id": "task_response",
+          "name": "Menjawab Inti Soal (Task Response)",
+          "layman_desc": "Semua bagian pertanyaan dijawab tuntas dengan posisi setuju/tidak setuju yang konsisten dari awal hingga akhir."
+        },
+        {
+          "id": "coherence_cohesion",
+          "name": "Alur & Penghubung (Coherence & Cohesion)",
+          "layman_desc": "Satu paragraf fokus pada satu ide utama dan dihubungkan secara logis tanpa lompatan pikiran mendadak."
+        },
+        {
+          "id": "lexical_resource",
+          "name": "Kekayaan Kosakata (Lexical Resource)",
+          "layman_desc": "Menggunakan pasangan kata alami (misal: commuting expenses, viable alternative) dengan ejaan tepat."
+        },
+        {
+          "id": "grammatical_range",
+          "name": "Keluwesan & Ketepatan Kalimat (Grammar)",
+          "layman_desc": "Mampu menggabungkan kalimat sebab-akibat dengan tanda baca dan bentuk kata kerja yang akurat."
+        }
+      ]
+    }
+  },
+  "error_tags_catalog": [
+    {
+      "tag": "gerund_subject",
+      "label": "Bentuk Kata Kerja '-ing' sebagai Topik di Awal Kalimat",
+      "target_tab": "grammar",
+      "layman_fix": "Tambahkan -ing saat menaruh aktivitas di awal kalimat, lalu ikuti kata kerja tunggal (is/helps/requires)."
+    },
+    {
+      "tag": "plural_general_noun",
+      "label": "Kata Benda Jamak Saat Membahas Kelompok Umum",
+      "target_tab": "grammar",
+      "layman_fix": "Saat membicarakan mahasiswa/warga secara umum, tambahkan -s (students, citizens) jangan dibiarkan tunggal tanpa a/the."
+    },
+    {
+      "tag": "awl_register_upgrade",
+      "label": "Penguatan Kosakata Akademik (AWL Sublist 1-3)",
+      "target_tab": "srs",
+      "layman_fix": "Ganti kata percakapan santai (so, cheap, good way) menjadi kosakata ujian (consequently, affordable, viable solution)."
+    },
+    {
+      "tag": "code_switching_rescue",
+      "label": "Jembatan Kosakata Bahasa Indonesia ke Akademik Inggris",
+      "target_tab": "writing",
+      "layman_fix": "Ubah sisipan kata bahasa Indonesia menjadi frasa akademik standar ujian internasional."
+    },
+    {
+      "tag": "campus_listening_detail",
+      "label": "Menangkap Syarat & Alasan Kunci pada Dialog Kampus",
+      "target_tab": "listening",
+      "layman_fix": "Fokus pada kata penanda syarat setelah 'requires', 'first', 'before', atau 'however'."
+    },
+    {
+      "tag": "reading_paraphrase_trap",
+      "label": "Membedakan Parafrase Teks vs Pernyataan Berlawanan",
+      "target_tab": "reading",
+      "layman_fix": "Bandingkan kata sifat ukuran/kecepatan di soal dengan kalimat asli teks (misal: heavier vs weighing a fraction)."
+    }
+  ],
+  "micro_units": [
+    {
+      "unit_code": "UNIT B1.08",
+      "cefr": "B1+",
+      "elo_target": 1350,
+      "module_type": "Grammar & Academic Writing • Estimasi 10 menit",
+      "title": "Menggunakan Bentuk \"-ing\" sebagai Topik Kalimat & Kata Penghubung Alasan",
+      "description": "Penjelasan sederhana bebas istilah rumit untuk memperbaiki pola kalimat opini pada TOEFL Academic Discussion dan IELTS Writing Task 2.",
+      "target_tab": "grammar"
+    },
+    {
+      "unit_code": "UNIT B2.02",
+      "cefr": "B2",
+      "elo_target": 1440,
+      "module_type": "Academic Reading & AWL • Estimasi 12 menit",
+      "title": "Membaca Cepat Paragraf Sebab-Akibat & Parafrase Data Riset Kota",
+      "description": "Strategi menemukan kalimat bukti utama dalam 30 detik untuk soal TOEFL Adaptive Reading dan IELTS True/False/Not Given.",
+      "target_tab": "reading"
+    }
+  ],
+  "srs_cards": [
+    {
+      "card_id": "en_awl_001",
+      "track": "en",
+      "cefr": "B2",
+      "level_tag": "CEFR B2 • IELTS / TOEFL Core",
+      "word": "commute",
+      "pronunciation": "/kəˈmjuːt/",
+      "tts_text": "commute. Flexible online lectures allow university students to save two hours of daily commute.",
+      "example": "Flexible online lectures allow university students to save two hours of daily commute.",
+      "meaning_id": "Perjalanan rutin pulang-pergi (ke kampus atau tempat kerja)",
+      "layman_note": "Sangat sering dipakai di IELTS Speaking & Writing saat membahas transportasi kota, kerja jarak jauh, atau kuliah daring.",
+      "error_tag": "awl_register_upgrade"
+    },
+    {
+      "card_id": "en_awl_002",
+      "track": "en",
+      "cefr": "B2",
+      "level_tag": "CEFR B2 • Academic Word List (Sublist 2)",
+      "word": "consequently",
+      "pronunciation": "/ˈkɒnsɪkwəntli/",
+      "tts_text": "consequently. Public transit fares increased; consequently, more residents switched to bicycles.",
+      "example": "Public transit fares increased; consequently, more residents switched to bicycles.",
+      "meaning_id": "Akibatnya / Oleh karena itu (penghubung hasil resmi)",
+      "layman_note": "Pengganti kata \"so\" yang jauh lebih rapi untuk menaikkan nilai Coherence & Cohesion pada esai.",
+      "error_tag": "awl_register_upgrade"
+    },
+    {
+      "card_id": "en_awl_003",
+      "track": "en",
+      "cefr": "B2",
+      "level_tag": "CEFR B2 • Academic Word List",
+      "word": "viable",
+      "pronunciation": "/ˈvaɪəbl/",
+      "tts_text": "viable. Solar microgrids offer a viable solution for remote island communities.",
+      "example": "Solar microgrids offer a viable solution for remote island communities.",
+      "meaning_id": "Layak dijalankan / dapat berhasil secara praktis",
+      "layman_note": "Gunakan pasangan kata \"a viable alternative\" atau \"a viable solution\" ketika memberi solusi di paragraf kedua esai.",
+      "error_tag": "awl_register_upgrade"
+    },
+    {
+      "card_id": "en_awl_004",
+      "track": "en",
+      "cefr": "B2",
+      "level_tag": "CEFR B2 • Academic Word List (Sublist 1)",
+      "word": "significant",
+      "pronunciation": "/sɪɡˈnɪfɪkənt/",
+      "tts_text": "significant. Early childhood nutrition plays a significant role in cognitive development.",
+      "example": "Early childhood nutrition plays a significant role in cognitive development.",
+      "meaning_id": "Penting dan berdampak cukup besar / terasa nyata",
+      "layman_note": "Hindari mengulang kata \"big\" atau \"very important\" di esai akademik; gunakan \"a significant impact\" atau \"plays a significant role\".",
+      "error_tag": "awl_register_upgrade"
+    },
+    {
+      "card_id": "en_awl_005",
+      "track": "en",
+      "cefr": "B2",
+      "level_tag": "CEFR B2 • Academic Word List (Sublist 4)",
+      "word": "prioritize",
+      "pronunciation": "/praɪˈɒrətaɪz/",
+      "tts_text": "prioritize. Municipal governments should prioritize reliable public transit over highway expansion.",
+      "example": "Municipal governments should prioritize reliable public transit over highway expansion.",
+      "meaning_id": "Mengutamakan / mendahulukan sesuatu dibanding hal lain",
+      "layman_note": "Pola praktis ujian: \"prioritize [Hal A] over [Hal B]\" — langsung membuat kalimat opini IELTS Task 2 terdengar setara Band 6.5+.",
+      "error_tag": "awl_register_upgrade"
+    },
+    {
+      "card_id": "en_awl_006",
+      "track": "en",
+      "cefr": "C1",
+      "level_tag": "CEFR C1 • IELTS / TOEFL Academic Reading",
+      "word": "mitigate",
+      "pronunciation": "/ˈmɪtɪɡeɪt/",
+      "tts_text": "mitigate. Planting dense urban trees helps mitigate extreme summer heat.",
+      "example": "Planting dense urban trees helps mitigate extreme summer heat.",
+      "meaning_id": "Meredam / mengurangi dampak buruk dari suatu masalah",
+      "layman_note": "Dipakai khusus ketika membicarakan cara memperkecil risiko, polusi, kemacetan, atau dampak perubahan iklim.",
+      "error_tag": "awl_register_upgrade"
+    }
+  ],
+  "grammar_lessons": [
+    {
+      "lesson_id": "en_gram_01",
+      "cefr": "B1+",
+      "elo_difficulty": 1320,
+      "error_tag": "gerund_subject",
+      "title": "Mengubah Kata Kerja Menjadi Topik di Awal Kalimat",
+      "intro": "Orang Indonesia sering menulis langsung dari terjemahan kata per kata: \"Study online is convenient\". Dalam bahasa Indonesia kalimat \"Belajar daring itu praktis\" sudah benar, tetapi dalam bahasa Inggris kata kerja dasar tidak boleh langsung menjadi subjek kalimat.",
+      "rule_title": "Aturan Praktis Tanpa Istilah Rumit:",
+      "rule_body": "Setiap kali kamu menaruh sebuah kegiatan/aktivitas di awal kalimat sebagai topik yang dibicarakan, tambahkan akhiran -ing pada kata kerjanya, lalu anggap kegiatan itu sebagai satu hal tunggal (pakai is / helps / makes / requires).",
+      "wrong_example": "Study abroad give students new perspectives.",
+      "right_example": "Studying abroad gives students new perspectives.",
+      "check_prompt": "Pilih kalimat pembuka esai yang paling tepat secara tata bahasa ujian:",
+      "options": [
+        {
+          "text": "Reduce plastic waste requires cooperation from supermarkets.",
+          "ok": false,
+          "why": "Kata kerja \"Reduce\" dipakai sebagai topik di awal kalimat sehingga wajib ditambah -ing menjadi \"Reducing\"."
+        },
+        {
+          "text": "Reducing plastic waste requires cooperation from supermarkets.",
+          "ok": true,
+          "why": "Tepat. Kegiatan \"Reducing plastic waste\" memakai akhiran -ing dan diikuti kata kerja tunggal \"requires\"."
+        },
+        {
+          "text": "Reducing plastic waste require cooperation from supermarkets.",
+          "ok": false,
+          "why": "Meskipun ada kata benda, intinya adalah satu kegiatan (\"mengurangi sampah plastik\"), sehingga kata kerjanya harus tunggal (\"requires\")."
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_gram_02",
+      "cefr": "B2",
+      "elo_difficulty": 1410,
+      "error_tag": "plural_general_noun",
+      "title": "Menyebut Kelompok Orang/Benda Secara Umum (Tanpa Terjebak Tunggal)",
+      "intro": "Dalam bahasa Indonesia kita cukup menulis \"Mahasiswa butuh waktu istirahat\" tanpa perlu menulis \"mahasiswa-mahasiswa\". Akibatnya saat menulis esai Inggris banyak peserta menulis: \"Student need rest\" — ini langsung mengurangi skor tata bahasa.",
+      "rule_title": "Jembatan Logika Penutur Indonesia:",
+      "rule_body": "Saat kamu membicarakan suatu kelompok secara umum (mahasiswa pada umumnya, kota besar pada umumnya), selalu tambahkan akhiran jamak -s pada kata bendanya dan pasangkan dengan kata kerja tanpa -s.",
+      "wrong_example": "University student often struggle with housing cost in big city.",
+      "right_example": "University students often struggle with housing costs in big cities.",
+      "check_prompt": "Manakah kalimat argumen IELTS/TOEFL yang bebas dari kesalahan kata benda umum?",
+      "options": [
+        {
+          "text": "Small business plays an important role in local economy.",
+          "ok": false,
+          "why": "Kata \"Small business\" dan \"local economy\" dapat dihitung; untuk pernyataan umum gunakan bentuk jamak \"Small businesses play... in local economies\"."
+        },
+        {
+          "text": "Small businesses play an important role in local economies.",
+          "ok": true,
+          "why": "Tepat! Kelompok usaha kecil secara umum ditulis jamak (\"Small businesses\") dan diikuti kata kerja \"play\"."
+        },
+        {
+          "text": "Small businesses plays an important role in local economies.",
+          "ok": false,
+          "why": "Karena subjek \"Small businesses\" sudah jamak, kata kerjanya tidak boleh memakai -s (harus \"play\", bukan \"plays\")."
+        }
+      ]
+    }
+  ],
+  "listening_exercises": [
+    {
+      "exercise_id": "en_list_01",
+      "cefr": "B1+",
+      "elo_difficulty": 1340,
+      "error_tag": "campus_listening_detail",
+      "badge": "TOEFL iBT / IELTS Campus Dialogue • Offline CPU TTS",
+      "title": "Diskusi Mahasiswa & Pustakawan tentang Akses Jurnal Riset",
+      "audio_script": "Excuse me, I tried downloading articles from the economics archive at home last night, but every PDF link asked for an institutional payment. Ah, off-campus access requires signing in through the university VPN portal first. Once you activate VPN credentials in your student settings, full-text downloads work automatically.",
+      "duration_sec": 24,
+      "question": "Mengapa mahasiswa tersebut belum bisa mengunduh arsip jurnal ekonomi dari luar kampus?",
+      "options": [
+        { "text": "Kartu perpustakaannya sudah melewati masa berlaku semester ini.", "ok": false },
+        { "text": "Ia belum mengaktifkan akses jaringan VPN kampus pada akun mahasiswanya.", "ok": true },
+        { "text": "Server jurnal tersebut sedang ditutup untuk pemeliharaan mingguan.", "ok": false }
+      ],
+      "transcript_html": "<strong>Student:</strong> Excuse me, I tried downloading articles from the economics archive at home last night, but every PDF link asked for an institutional payment.<br/><strong>Librarian:</strong> Ah, off-campus access requires signing in through the university VPN portal first. Once you activate VPN credentials in your student settings, full-text downloads work automatically.<br/><span class=\"text-muted\">Inti Bahasa Sederhana: Mahasiswa gagal unduh PDF dari rumah karena belum login lewat portal VPN kampus.</span>"
+    },
+    {
+      "exercise_id": "en_list_02",
+      "cefr": "B2",
+      "elo_difficulty": 1430,
+      "error_tag": "campus_listening_detail",
+      "badge": "TOEFL iBT 2026 Academic Announcement • Offline CPU TTS",
+      "title": "Pengumuman Perubahan Lokasi Praktikum Biologi Laut",
+      "audio_script": "Attention marine biology students. Because the coastal weather station expects strong winds tomorrow morning, Friday's tide-pool sampling session is postponed until Monday afternoon. Instead, we will meet in Laboratory Room 204 at nine A.M. to calibrate our water salinity sensors.",
+      "duration_sec": 22,
+      "question": "Apa yang akan dilakukan mahasiswa besok pagi pukul 09.00?",
+      "options": [
+        { "text": "Mengambil sampel air langsung di pantai lebih pagi sebelum angin kencang.", "ok": false },
+        { "text": "Berkumpul di Ruang Lab 204 untuk mengatur alat ukur kadar garam air.", "ok": true },
+        { "text": "Libur kuliah sampai hari Senin sore tanpa pertemuan pengganti.", "ok": false }
+      ],
+      "transcript_html": "<strong>Instructor:</strong> Because the coastal weather station expects strong winds tomorrow morning, Friday's tide-pool sampling session is postponed until Monday afternoon. Instead, we will meet in Laboratory Room 204 at 9:00 AM to calibrate our water salinity sensors.<br/><span class=\"text-muted\">Inti Bahasa Sederhana: Kunjungan pantai ditunda ke Senin sore; besok pagi tetap kumpul di Lab 204 untuk kalibrasi sensor kadar garam.</span>"
+    }
+  ],
+  "reading_exercises": [
+    {
+      "exercise_id": "en_read_01",
+      "cefr": "B2",
+      "elo_difficulty": 1420,
+      "error_tag": "reading_paraphrase_trap",
+      "meta": "Academic Reading • CEFR B2 (IELTS / TOEFL Aligned)",
+      "title": "Urban Micro-Forests and Heat Island Mitigation",
+      "paragraphs": [
+        "[1] Dense metropolitan areas routinely experience temperatures several degrees higher than surrounding rural districts, a phenomenon driven by heat-absorbing asphalt and concrete. While large municipal parks remain valuable, acquiring expansive land parcels in historic city centers is rarely feasible.",
+        "[2] Consequently, urban planners have increasingly turned to pocket micro-forests—compact plots no larger than a tennis court planted densely with native tree species. Field measurements across European and East Asian cities indicate that multi-layered native canopies grow significantly faster than single-species street trees and lower adjacent sidewalk temperatures within three years."
+      ],
+      "gloss_html": "<strong>feasible</strong> = mungkin dilaksanakan secara nyata • <strong>consequently</strong> = akibatnya • <strong>adjacent</strong> = yang berada tepat di sebelahnya • <strong>mitigation</strong> = peredaman dampak buruk.",
+      "question": "Berdasarkan paragraf 2, apa keunggulan utama \"micro-forest\" dibanding penanaman pohon jalanan satu jenis?",
+      "options": [
+        { "text": "Membutuhkan lahan seluas taman kota besar di pinggiran kota.", "ok": false },
+        { "text": "Tumbuh jauh lebih cepat dan menurunkan suhu trotoar sekitar dalam 3 tahun.", "ok": true },
+        { "text": "Menghilangkan seluruh kebutuhan aspal dan beton di pusat kota bersejarah.", "ok": false }
+      ],
+      "explanation": "Kalimat terakhir paragraf 2 menyatakan kanopi berlapis dari spesies asli tumbuh jauh lebih cepat (\"grow significantly faster\") dan menurunkan suhu trotoar di sebelahnya dalam tiga tahun."
+    }
+  ],
+  "writing_prompts": [
+    {
+      "prompt_id": "en_writ_01",
+      "cefr": "B1+",
+      "badge": "TOEFL Academic Discussion / IELTS Writing Task 2",
+      "prompt": "Pertanyaan Diskusi: \"Apakah kehadiran wajib di kelas kuliah masih diperlukan jika video rekaman kuliah sudah tersedia secara daring?\" Tulis 3-4 kalimat pendapat beserta alasan utamamu.",
+      "sample_input": "I think study online from recorded video is helpful mainly because student can save ongkos perjalanan and review hard material at home.",
+      "target_vocab": ["commuting expenses", "studying online", "at their own pace", "consequently"]
+    }
+  ],
+  "speaking_prompts": [
+    {
+      "prompt_id": "en_spk_01",
+      "cefr": "B1+",
+      "tag": "IELTS Speaking Part 2 / TOEFL Structured Interview",
+      "prompt": "Ceritakan satu kebiasaan belajar baru yang membantumu memahami materi sulit dengan lebih efektif (jelaskan apa kebiasaannya dan mengapa itu berhasil).",
+      "model_answer": "One study habit that really helps me is summarizing each chapter in my own words right after reading, mainly because it immediately reveals which concepts I still need to review."
+    }
+  ],
+  "mock_exams": {
+    "toefl": {
+      "exam_id": "toefl",
+      "track": "en",
+      "title": "ETS TOEFL iBT (2026 Format) — Official CBT Simulation",
+      "short_meta": "4 Soal Multi-Seksi • 15 Menit • Skor Ganda Band 1.0-6.0 & 0-120",
+      "duration_sec": 900,
+      "questions": [
+        {
+          "q_id": "toefl_q1",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "reading_paraphrase_trap",
+          "header": "Adaptive Reading • Academic Notice & Synthesis",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p class=\"font-semibold\">Environmental Economics Seminar — Syllabus Update</p><p>Beginning Week 4, students must submit a concise 300-word critique of the assigned case study twenty-four hours prior to Friday's seminar. Late submissions will still receive written instructor feedback but will not count toward the seminar participation rubric, as instructors use early responses to structure group debates.</p>",
+          "prompt": "1. Why does the department require case-study critiques a full day before Friday's seminar?",
+          "options": [
+            "To give teaching assistants enough time to check formatting citations.",
+            "To allow instructors to organize seminar debates around student responses.",
+            "To replace the final written research paper at the end of the term.",
+            "To reduce the total number of students attending Friday's session."
+          ],
+          "correct": 1,
+          "explain": "Kalimat terakhir menyatakan pengajar memakai tanggapan awal mahasiswa untuk menyusun diskusi debat kelompok (\"use early responses to structure group debates\")."
+        },
+        {
+          "q_id": "toefl_q2",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "awl_register_upgrade",
+          "header": "Adaptive Reading • Academic Passage Inference",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p>For decades, paleobotanists assumed that early agricultural settlements adopted wheat cultivation rapidly because cultivated grains yielded more calories per hour of labor than wild foraging. However, archaeological tools from the Levant reveal that early cultivation actually required heavier soil preparation, while offering one decisive advantage: harvested grain could be stored reliably in dry clay silos across unpredictable winter droughts.</p>",
+          "prompt": "2. According to the passage, what was the primary reason early settlements maintained wheat cultivation despite heavier labor demands?",
+          "options": [
+            "Cultivated wheat required zero soil preparation compared to wild plants.",
+            "Harvested grain provided dependable food storage during dry winter periods.",
+            "Wild foraging disappeared completely within a single generation.",
+            "Clay silos increased the immediate calorie content of fresh wheat."
+          ],
+          "correct": 1,
+          "explain": "Teks menjelaskan keunggulan penentunya (\"one decisive advantage\") adalah gandum hasil panen dapat disimpan dengan aman melewati musim dingin yang kering (\"stored reliably... across unpredictable winter droughts\")."
+        },
+        {
+          "q_id": "toefl_q3",
+          "type": "mcq",
+          "skill": "listening",
+          "error_tag": "campus_listening_detail",
+          "header": "Campus Listening • Single-Play Audio Stimulus",
+          "audio": true,
+          "audio_script": "Welcome to the Chemistry Advising Office. Before registration opens on Thursday, any transfer student planning to enroll in upper-level organic laboratory courses must submit a signed credit-equivalency verification form to the faculty coordinator. Without that signature, the portal will place your enrollment on hold.",
+          "stimulus_html": "<p class=\"text-muted text-xs\">Putar rekaman audio di atas (1 kali putar sesuai aturan CBT resmi). Tidak ada transkrip selama ujian berlangsung.</p>",
+          "prompt": "3. Based on the academic advisor's announcement, what must transfer students complete before registering for upper-level laboratory courses?",
+          "options": [
+            "Submit an equivalency verification form signed by the faculty coordinator.",
+            "Retake all introductory chemistry lectures regardless of prior credits.",
+            "Pay an additional laboratory equipment deposit at the bursar office.",
+            "Schedule an oral laboratory safety exam next Monday."
+          ],
+          "correct": 0,
+          "explain": "Mahasiswa pindahan wajib menyerahkan formulir verifikasi penyetaraan SKS yang ditandatangani koordinator fakultas sebelum mengambil kelas laboratorium tingkat lanjut."
+        },
+        {
+          "q_id": "toefl_q4",
+          "type": "text",
+          "skill": "writing",
+          "error_tag": "gerund_subject",
+          "header": "Writing for an Academic Discussion (ETS 2026 Rubric)",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p><strong>Professor Chen:</strong> Many municipalities are considering congestion pricing—charging drivers a fee to enter busy downtown zones during peak hours. Do you support or oppose this policy?</p><p class=\"text-xs text-secondary\"><strong>Liam:</strong> It unfairly burdens commuters who live in suburbs without reliable train lines.<br/><strong>Maya:</strong> Fees reduce gridlock and fund cleaner electric buses for everyone.</p>",
+          "prompt": "4. Write a clear academic response (target 70-120 words) expressing and supporting your position in your own words.",
+          "explain": "Dinilai dengan 4 dimensi rubrik resmi ETS TOEFL iBT 2026: kejelasan klaim, pengembangan alasan spesifik, kelancaran kata penghubung, dan ketepatan bentuk kalimat."
+        }
+      ]
+    },
+    "ielts": {
+      "exam_id": "ielts",
+      "track": "en",
+      "title": "IELTS Academic Computer-Delivered — Official CBT Simulation",
+      "short_meta": "4 Soal Multi-Seksi • 18 Menit • Public Band Descriptors 0-9.0",
+      "duration_sec": 1080,
+      "questions": [
+        {
+          "q_id": "ielts_q1",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "reading_paraphrase_trap",
+          "header": "IELTS Academic Reading • True / False / Not Given",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p>Early nineteenth-century lighthouse lenses lost over seventy percent of their lamp light to dispersion. In 1822, French physicist Augustin-Jean Fresnel introduced stepped concentric glass rings that focused light into an intense horizontal beam visible more than twenty miles offshore, while weighing a fraction of traditional spherical mirrors.</p>",
+          "prompt": "1. Statement: \"Fresnel's stepped glass lens was heavier than earlier nineteenth-century lighthouse optical systems.\"",
+          "options": [
+            "TRUE (Sesuai dengan informasi teks)",
+            "FALSE (Bertentangan langsung dengan informasi teks)",
+            "NOT GIVEN (Tidak ada informasi tentang beratnya di teks)"
+          ],
+          "correct": 1,
+          "explain": "Teks secara eksplisit menyebut lensa Fresnel memiliki berat hanya sebagian kecil (\"weighing a fraction\") dibanding sistem lama, sehingga pernyataan bahwa ia lebih berat adalah FALSE."
+        },
+        {
+          "q_id": "ielts_q2",
+          "type": "mcq",
+          "skill": "reading",
+          "error_tag": "reading_paraphrase_trap",
+          "header": "IELTS Academic Reading • True / False / Not Given",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p>Following the successful installation of Fresnel's first prototype at the Cordouan lighthouse in 1823, maritime authorities in France and Scotland commissioned dozens of stepped-ring assemblies over the next decade. Although coastal fog could still reduce visibility during winter storms, shipwrecks near equipped headlands declined sharply.</p>",
+          "prompt": "2. Statement: \"Scottish maritime authorities paid a higher manufacturing price per lens than French authorities.\"",
+          "options": [
+            "TRUE (Sesuai dengan informasi teks)",
+            "FALSE (Bertentangan langsung dengan informasi teks)",
+            "NOT GIVEN (Tidak ada perbandingan harga di dalam teks)"
+          ],
+          "correct": 2,
+          "explain": "Teks menyebut otoritas Prancis dan Skotlandia sama-sama memesan lensa tersebut, tetapi sama sekali tidak membahas perbandingan harga pembeliannya — sehingga jawabannya NOT GIVEN."
+        },
+        {
+          "q_id": "ielts_q3",
+          "type": "mcq",
+          "skill": "listening",
+          "error_tag": "campus_listening_detail",
+          "header": "IELTS Listening Section 3 • Research Project Discussion",
+          "audio": true,
+          "audio_script": "So for our local retail study, should we still mail out those postal questionnaires next week? Honestly, Dr. Patel warned us that unscheduled postal surveys get less than a ten percent response rate. Good point, let's drop the postal questionnaires altogether and focus on our telephone interviews and weekend market observations.",
+          "stimulus_html": "<p class=\"text-muted text-xs\">Dengarkan rekaman diskusi riset sekali putar, lalu pilih satu jawaban yang paling tepat.</p>",
+          "prompt": "3. Which data-collection method did both students agree to drop from their survey?",
+          "options": [
+            "Telephone interviews with small retail owners.",
+            "Unscheduled postal questionnaires.",
+            "On-site observation during weekend markets."
+          ],
+          "correct": 1,
+          "explain": "Kedua mahasiswa sepakat menghapus kuesioner pos tanpa jadwal (\"drop the postal questionnaires altogether\") karena tingkat balasan responden di bawah 10 persen."
+        },
+        {
+          "q_id": "ielts_q4",
+          "type": "text",
+          "skill": "writing",
+          "error_tag": "plural_general_noun",
+          "header": "IELTS Academic Writing Task 2 (Argument Essay Response)",
+          "audio": false,
+          "audio_script": "",
+          "stimulus_html": "<p><strong>Topic:</strong> Some people argue that schools should prioritize practical financial and digital literacy over traditional literature and history. To what extent do you agree or disagree?</p>",
+          "prompt": "4. Write an introduction and one well-developed body paragraph supporting your viewpoint (target 80-130 words).",
+          "explain": "Dinilai pada 4 kriteria resmi IELTS Public Band Descriptors: Task Response, Coherence & Cohesion, Lexical Resource, dan Grammatical Range & Accuracy."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexxora — Offline Language Learning &amp; Examination Platform</title>
+  <link rel="stylesheet" href="/static/css/lexxora.css" />
+</head>
+<body>
+  <a href="#mainWorkspace" class="skip-link visually-hidden">Lewati ke area kerja utama</a>
+
+  <div class="app-shell">
+    <!-- =================================================================== -->
+    <!-- DESKTOP LEFT NAVIGATION RAIL (Hidden during Active CBT Exam)        -->
+    <!-- =================================================================== -->
+    <aside id="desktopSidebar" class="desktop-sidebar" aria-label="Bilah sisi aplikasi">
+      <div class="p-4 stack-6">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between" style="padding: 4px 6px 0 6px;">
+          <div class="flex items-center gap-2-5">
+            <div class="brand-mark" aria-hidden="true">LX</div>
+            <div>
+              <div class="text-sm font-semibold text-primary" style="line-height: 1.1;">Lexxora</div>
+              <div class="text-xs text-muted" style="margin-top: 2px;">Offline EdTech</div>
+            </div>
+          </div>
+          <span id="localRuntimeBadge" class="badge badge-local">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>Local</span>
+          </span>
+        </div>
+
+        <!-- Language Track Switcher -->
+        <div class="stack-2">
+          <div class="kicker" style="padding: 0 6px;">Active Track</div>
+          <div class="track-switcher" role="group" aria-label="Pilih jalur bahasa">
+            <button type="button" id="sideLangEn" class="track-btn is-active" onclick="switchTrack('en')">
+              English
+            </button>
+            <button type="button" id="sideLangZh" class="track-btn" onclick="switchTrack('zh')">
+              Mandarin
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Utama" class="stack-2">
+          <button type="button" id="nav-dashboard" aria-current="page" onclick="navigateView('dashboard')" class="nav-item">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" id="nav-learn" onclick="navigateView('learn')" class="nav-item">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Learning Studio</span>
+          </button>
+
+          <button type="button" id="nav-srs" onclick="openLearnSubtab('srs')" class="nav-item justify-between">
+            <span class="flex items-center gap-3">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v10"/></svg>
+              <span>SRS Review</span>
+            </span>
+            <span id="sidebarSrsBadge" class="badge tabular">3</span>
+          </button>
+
+          <button type="button" id="nav-exam" onclick="navigateView('exam')" class="nav-item">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span>Mock Exams</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Local Hardware Runtime Telemetry Footer -->
+      <div class="p-4 stack-2 text-xs text-muted" style="border-top: 1px solid var(--border-subtle);">
+        <div class="flex items-center justify-between gap-2">
+          <span id="hwModelLabel" class="font-medium text-secondary truncate">Qwen3-8B GGUF</span>
+          <span id="hwVramLabel" class="tabular text-secondary shrink-0">5.4 / 6.0 GB</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="hwVramBar" class="progress-fill" style="width: 86%;"></div>
+        </div>
+        <div id="hwAudioLabel" class="text-xs text-muted truncate">CPU Audio: Whisper int8 + Piper</div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- MOBILE TOP HEADER (< 768px, Hidden during Active CBT Exam)          -->
+    <!-- =================================================================== -->
+    <header id="mobileTopBar" class="mobile-topbar">
+      <div class="flex items-center gap-2">
+        <div class="brand-mark" style="width: 24px; height: 24px;" aria-hidden="true">LX</div>
+        <span class="font-semibold text-sm text-primary">Lexxora</span>
+      </div>
+      <div class="track-switcher" style="width: 124px;" role="group" aria-label="Pilih bahasa">
+        <button type="button" id="mobLangEn" onclick="switchTrack('en')" class="track-btn is-active">EN</button>
+        <button type="button" id="mobLangZh" onclick="switchTrack('zh')" class="track-btn" lang="zh-Hans">中文</button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT WORKSPACE                                              -->
+    <!-- =================================================================== -->
+    <main id="mainWorkspace" tabindex="-1" class="main-workspace">
+      <!-- Hidden Reusable Offline Audio Element -->
+      <audio id="offlineAudioPlayer" preload="none"></audio>
+
+      <!-- Functional Status Toast (Polite Live Region) -->
+      <div id="statusToast" role="status" aria-live="polite" class="status-toast hidden">
+        <span class="dot-live" style="background-color: var(--accent-navy);" aria-hidden="true"></span>
+        <span id="statusToastText" class="font-medium"></span>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 1: DASHBOARD                                                 -->
+      <!-- ================================================================= -->
+      <div id="view-dashboard" class="page-container stack-6">
+        <!-- Personalized Editorial Welcome & Key Operational Metrics -->
+        <section class="welcome-header">
+          <div class="stack-2" style="max-width: 680px;">
+            <div id="dashTrackKicker" class="kicker">English Certification Track • Verified Syllabus</div>
+            <h1 id="dashWelcomeTitle" class="text-xl font-semibold text-primary">Selamat aktif belajar, Ihsan.</h1>
+            <p id="dashWelcomeSub" class="text-sm text-secondary leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <!-- Study Streak Card -->
+            <div class="card flex items-center gap-3" style="padding: 10px 16px;">
+              <div>
+                <div class="text-xs text-muted">Study Streak</div>
+                <div id="streakValue" class="text-sm font-semibold text-primary tabular">12 Hari Beruntun</div>
+              </div>
+              <div class="flex items-center gap-1" aria-hidden="true">
+                <span class="streak-pill"></span>
+                <span class="streak-pill"></span>
+                <span class="streak-pill"></span>
+                <span class="streak-pill"></span>
+                <span class="streak-pill"></span>
+                <span class="streak-pill"></span>
+                <span class="streak-pill streak-pill-today"></span>
+              </div>
+            </div>
+
+            <!-- Daily Learning Goal Card -->
+            <div class="card" style="padding: 10px 16px; min-width: 176px;">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted">Target Harian</span>
+                <span id="dailyGoalNumbers" class="font-semibold text-primary tabular">20 / 30 mnt</span>
+              </div>
+              <div class="progress-track" style="margin-top: 8px;">
+                <div id="dailyGoalBar" class="progress-fill" style="width: 67%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Focal Module: Continue Learning (Editorial Split Banner) -->
+        <section class="card p-6 split-banner">
+          <div class="stack-2" style="max-width: 660px;">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="continueUnitCode" class="badge">UNIT B1.08</span>
+              <span id="continueModuleType" class="text-muted">Grammar &amp; Writing • Estimasi 10 menit</span>
+            </div>
+            <h2 id="continueTitle" class="text-lg font-semibold text-primary hanzi-text"></h2>
+            <p id="continueDesc" class="text-sm text-secondary leading-relaxed"></p>
+            <div class="flex items-center gap-3" style="padding-top: 4px;">
+              <div class="progress-track" style="width: 180px;">
+                <div id="continueBar" class="progress-fill" style="width: 65%;"></div>
+              </div>
+              <span id="continuePct" class="text-xs text-muted tabular">65% selesai</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" onclick="resumePrimaryLesson()" class="btn-primary">
+              <span>Lanjutkan Materi</span>
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Asymmetric 12-Column Functional Workspace (8 Left / 4 Right) -->
+        <div class="grid-12">
+          <!-- LEFT 8 COLUMNS -->
+          <div class="col-span-8 stack-6">
+            <!-- Recommended Adaptive Exercises -->
+            <section class="card" style="overflow: hidden;">
+              <div class="card-header">
+                <div>
+                  <h2 class="text-sm font-semibold text-primary">Rekomendasi Latihan Adaptif Hari Ini</h2>
+                  <p class="text-xs text-muted" style="margin-top: 2px;">Dipilih otomatis dari catatan kesalahan SQLite &amp; jadwal pengulangan FSRS.</p>
+                </div>
+                <span class="text-xs text-muted tabular">Elo + Error Tags</span>
+              </div>
+              <div id="recommendedList" class="divide-list"></div>
+            </section>
+
+            <!-- Weekly Learning Analytics (Functional SVG Chart) -->
+            <section class="card p-5 stack-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-semibold text-primary">Analitik Belajar Mingguan</h2>
+                  <p class="text-xs text-muted" style="margin-top: 2px;">Durasi latihan efektif (menit) dan rata-rata ketepatan jawaban 7 hari terakhir.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs tabular">
+                  <div><span class="text-muted">Total Minggu Ini:</span> <strong id="weeklyTotalMin" class="text-primary">185 mnt</strong></div>
+                  <div><span class="text-muted">Akurasi:</span> <strong id="weeklyAccuracy" class="text-success">82%</strong></div>
+                </div>
+              </div>
+
+              <div style="width: 100%; overflow-x: auto; padding-top: 6px;">
+                <svg id="weeklyChartSvg" viewBox="0 0 560 150" style="width: 100%; min-width: 420px; height: 148px;" role="img" aria-label="Grafik batang menit belajar 7 hari terakhir"></svg>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT 4 COLUMNS -->
+          <div class="col-span-4 stack-6">
+            <!-- Daily Learning Goals Checklist -->
+            <section class="card p-5 stack-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-primary">Misi Belajar Harian</h2>
+                <span id="goalChecklistCount" class="text-xs font-medium text-muted tabular">1 / 3 selesai</span>
+              </div>
+              <ul id="dailyGoalsList" role="list" class="stack-2 text-xs"></ul>
+            </section>
+
+            <!-- Skill Proficiency Breakdown -->
+            <section class="card p-5 stack-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold text-primary">Pemetaan Kemahiran Skill</h2>
+                <span id="overallProficiencyTag" class="badge tabular">CEFR B1+</span>
+              </div>
+              <div id="skillBreakdownList" class="stack-3"></div>
+              <p id="canDoCaption" class="text-xs text-muted leading-relaxed" style="padding-top: 4px; border-top: 1px solid var(--border-subtle);"></p>
+            </section>
+
+            <!-- Upcoming Mock Exams -->
+            <section class="card p-5 stack-3">
+              <div>
+                <h2 class="text-sm font-semibold text-primary">Simulasi Ujian Terjadwal</h2>
+                <p class="text-xs text-muted" style="margin-top: 2px;">Uji kesiapan tanpa bantuan AI dalam batas waktu resmi.</p>
+              </div>
+              <div id="upcomingExamsList" class="stack-2"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: LEARNING STUDIO (6 Dedicated Interfaces + SRS)            -->
+      <!-- ================================================================= -->
+      <div id="view-learn" class="page-container stack-6 hidden">
+        <div class="stack-4" style="border-bottom: 1px solid var(--border-subtle);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div id="learnHeaderKicker" class="kicker">English Learning Studio</div>
+              <h1 class="text-xl font-semibold text-primary">Ruang Belajar Terstruktur</h1>
+            </div>
+            <div class="text-xs text-muted">Penjelasan ramah orang awam • Zero-Jargon Pedagogy</div>
+          </div>
+
+          <div id="learnSubTablist" role="tablist" aria-label="Modul keterampilan bahasa" class="tablist-scroller">
+            <button type="button" role="tab" id="subtab-srs" aria-selected="true" tabindex="0" onclick="selectLearnTab('srs')" class="subtab-btn">
+              SRS Flashcards
+            </button>
+            <button type="button" role="tab" id="subtab-grammar" aria-selected="false" tabindex="-1" onclick="selectLearnTab('grammar')" class="subtab-btn">
+              Grammar Lesson
+            </button>
+            <button type="button" role="tab" id="subtab-listening" aria-selected="false" tabindex="-1" onclick="selectLearnTab('listening')" class="subtab-btn">
+              Listening
+            </button>
+            <button type="button" role="tab" id="subtab-reading" aria-selected="false" tabindex="-1" onclick="selectLearnTab('reading')" class="subtab-btn">
+              Reading
+            </button>
+            <button type="button" role="tab" id="subtab-writing" aria-selected="false" tabindex="-1" onclick="selectLearnTab('writing')" class="subtab-btn">
+              Writing Grader
+            </button>
+            <button type="button" role="tab" id="subtab-speaking" aria-selected="false" tabindex="-1" onclick="selectLearnTab('speaking')" class="subtab-btn">
+              Speaking Coach
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panels Container (Single wrapper, no gap interference with hidden="until-found") -->
+        <div>
+          <!-- 2.1 SRS FLASHCARDS (FSRS-Lite) -->
+          <section id="learn-panel-srs" role="tabpanel" aria-labelledby="subtab-srs">
+            <div>
+              <div id="srsActiveContainer" class="stack-4" style="max-width: 680px; margin: 0 auto;">
+                <div class="flex items-center justify-between text-xs text-muted">
+                  <span id="srsDeckLabel">Academic Word List &amp; High-Frequency Exam Vocabulary</span>
+                  <span id="srsQueueCounter" class="tabular font-medium text-primary">Kartu 1 dari 3 jatuh tempo</span>
+                </div>
+
+                <div class="card p-8 stack-6">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="stack-2">
+                      <span id="srsLevelTag" class="badge">CEFR B2</span>
+                      <h2 id="srsFrontWord" class="hanzi-display font-semibold text-primary">commute</h2>
+                      <div id="srsPronunciation" class="text-sm text-muted font-mono">/kəˈmjuːt/</div>
+                    </div>
+
+                    <button type="button" onclick="playSrsAudio()" class="btn-secondary">
+                      <svg class="icon-md text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      <span>Putar Pelafalan</span>
+                    </button>
+                  </div>
+
+                  <div class="card-subtle p-4 stack-2">
+                    <div class="text-xs font-medium text-muted">Contoh Konteks Kalimat Ujian:</div>
+                    <p id="srsExampleSentence" class="text-sm text-primary hanzi-text leading-relaxed"></p>
+                  </div>
+
+                  <div id="srsBackArea" class="hidden stack-3" style="padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                    <div>
+                      <div class="text-xs font-medium text-muted">Arti &amp; Jembatan Logika Orang Awam:</div>
+                      <p id="srsMeaningId" class="text-base font-semibold text-primary" style="margin-top: 4px;"></p>
+                      <p id="srsLaymanNote" class="text-sm text-secondary leading-relaxed" style="margin-top: 6px;"></p>
+                    </div>
+                  </div>
+
+                  <div id="srsRevealBtnWrap">
+                    <button type="button" onclick="revealSrsCard()" class="btn-primary" style="width: 100%; padding: 10px 16px;">
+                      Tampilkan Arti &amp; Penjelasan
+                    </button>
+                  </div>
+
+                  <div id="srsRateBtnsWrap" class="hidden stack-2">
+                    <div class="text-xs text-muted text-center">Seberapa mudah kamu mengingat kata ini? (Menentukan interval FSRS di SQLite)</div>
+                    <div class="grid-srs-4">
+                      <button type="button" onclick="rateSrsCard('again')" class="srs-rate-btn srs-rate-again">
+                        <div class="text-xs font-semibold text-error">Ulangi</div>
+                        <div id="intAgain" class="text-xs text-muted tabular">&lt; 10 menit</div>
+                      </button>
+                      <button type="button" onclick="rateSrsCard('hard')" class="srs-rate-btn srs-rate-hard">
+                        <div class="text-xs font-semibold text-warn">Agak Sulit</div>
+                        <div id="intHard" class="text-xs text-muted tabular">1 hari</div>
+                      </button>
+                      <button type="button" onclick="rateSrsCard('good')" class="srs-rate-btn srs-rate-good">
+                        <div class="text-xs font-semibold text-success">Ingat</div>
+                        <div id="intGood" class="text-xs text-muted tabular">3 hari</div>
+                      </button>
+                      <button type="button" onclick="rateSrsCard('easy')" class="srs-rate-btn srs-rate-easy">
+                        <div class="text-xs font-semibold text-navy">Sangat Mudah</div>
+                        <div id="intEasy" class="text-xs text-muted tabular">7 hari</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty State when SRS Queue Finishes -->
+              <div id="srsEmptyState" class="hidden card p-8 text-center stack-4" style="max-width: 520px; margin: 0 auto;">
+                <div class="badge badge-local" style="width: 40px; height: 40px; justify-content: center; margin: 0 auto; border-radius: 8px;">
+                  <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="stack-2">
+                  <h2 class="text-base font-semibold text-primary">Seluruh Kartu Jatuh Tempo Hari Ini Selesai</h2>
+                  <p class="text-sm text-secondary">Parameter stabilitas FSRS kamu sudah disimpan ke <code>data/lexxora.db</code>. Kamu dapat memuat batch kosakata tambahan atau melanjutkan latihan Grammar.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3" style="padding-top: 8px;">
+                  <button type="button" onclick="loadExtraSrsBatch()" class="btn-secondary">
+                    Muat Batch Tambahan (3 Kartu)
+                  </button>
+                  <button type="button" onclick="selectLearnTab('grammar')" class="btn-primary">
+                    Lanjut ke Grammar Lesson
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.2 GRAMMAR LESSON -->
+          <section id="learn-panel-grammar" role="tabpanel" aria-labelledby="subtab-grammar" hidden="until-found">
+            <div class="stack-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="grammarLessonSelect" class="text-xs font-medium text-secondary">Pilih Topik Panduan Tata Bahasa:</label>
+                <select id="grammarLessonSelect" onchange="changeGrammarLesson(this.value)" class="editorial-select"></select>
+              </div>
+              <div class="grid-12">
+                <div id="grammarArticleBox" class="col-span-7 card p-6 stack-4"></div>
+                <div id="grammarCheckBox" class="col-span-5 card p-6 stack-4"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.3 LISTENING EXERCISE -->
+          <section id="learn-panel-listening" role="tabpanel" aria-labelledby="subtab-listening" hidden="until-found">
+            <div class="stack-4" style="max-width: 780px; margin: 0 auto;">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="listeningSelect" class="text-xs font-medium text-secondary">Pilih Rekaman Dialog Ujian:</label>
+                <select id="listeningSelect" onchange="changeListeningExercise(this.value)" class="editorial-select"></select>
+              </div>
+
+              <div class="card p-6 stack-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span id="listenBadge" class="kicker">Offline CPU TTS</span>
+                    <h2 id="listenTitle" class="text-base font-semibold text-primary" style="margin-top: 2px;"></h2>
+                  </div>
+                  <div class="flex items-center gap-1-5 text-xs">
+                    <span class="text-muted">Kecepatan:</span>
+                    <button type="button" id="speedSlowBtn" onclick="setAudioSpeed('0.85x')" class="btn-secondary">0.85x Pemula</button>
+                    <button type="button" id="speedNormBtn" onclick="setAudioSpeed('1.0x')" class="btn-secondary" style="border-color: var(--accent-navy); background-color: var(--accent-navy-tint); color: var(--accent-navy);">1.0x Standar Tes</button>
+                  </div>
+                </div>
+
+                <!-- Functional Audio Player Bar -->
+                <div class="card-subtle p-4 flex items-center gap-4">
+                  <button type="button" id="listenPlayBtn" onclick="toggleListeningAudio()" class="audio-play-square" aria-label="Putar atau jeda audio latihan Listening">
+                    <svg id="listenPlayIcon" class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </button>
+                  <div class="flex-1 stack-2">
+                    <div class="progress-track progress-track-lg">
+                      <div id="listenProgressFill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-muted tabular">
+                      <span id="listenTimeCurrent">00:00</span>
+                      <span id="listenTimeTotal">00:24</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="listenQuestionArea" class="stack-3" style="padding-top: 4px;"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2" style="padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+                  <button type="button" onclick="toggleListeningTranscript()" class="btn-link">
+                    Tampilkan / Sembunyikan Transkrip &amp; Intisari Bahasa Sederhana
+                  </button>
+                  <span class="text-xs text-muted">Tips: Dengarkan minimal 1x tanpa melihat teks.</span>
+                </div>
+
+                <div id="listenTranscriptBox" class="hidden card-subtle p-4 text-xs leading-relaxed"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.4 READING COMPREHENSION (Editorial Split-Pane) -->
+          <section id="learn-panel-reading" role="tabpanel" aria-labelledby="subtab-reading" hidden="until-found">
+            <div class="grid-12">
+              <article class="col-span-7 card p-6 stack-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 section-divider-bottom" style="padding-bottom: 12px;">
+                  <span id="readingMeta" class="kicker">Academic Passage</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="playReadingExcerptAudio()" class="btn-secondary">
+                      <svg class="icon-sm text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span>Dengar Bacaan</span>
+                    </button>
+                    <button type="button" id="readingHelperBtn" onclick="toggleReadingGloss()" class="btn-secondary">
+                      Tampilkan Bantuan Kata Kunci
+                    </button>
+                  </div>
+                </div>
+                <h2 id="readingTitle" class="text-lg font-semibold text-primary hanzi-text"></h2>
+                <div id="readingBody" class="stack-3 text-base text-primary leading-relaxed font-editorial hanzi-text"></div>
+                <div id="readingGlossBox" class="hidden card-subtle p-4 text-xs leading-relaxed hanzi-text"></div>
+              </article>
+
+              <div id="readingQuizBox" class="col-span-5 card p-6 stack-4"></div>
+            </div>
+          </section>
+
+          <!-- 2.5 WRITING PRACTICE & OFFICIAL RUBRIC GRADER -->
+          <section id="learn-panel-writing" role="tabpanel" aria-labelledby="subtab-writing" hidden="until-found">
+            <div class="grid-12">
+              <div class="col-span-7 card p-6 stack-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="writingTaskBadge" class="badge">TOEFL Academic Discussion / IELTS Task 2</span>
+                  <span class="text-xs text-muted">Code-Switching Rescue: boleh sisipkan B. Indonesia jika lupa 1 kata</span>
+                </div>
+                <label for="writingInput" id="writingPromptText" class="text-sm font-medium text-primary leading-relaxed" style="display: block;"></label>
+
+                <textarea id="writingInput" oninput="updateWritingCount()" rows="7" class="editorial-textarea hanzi-text" placeholder="Tulis jawaban latihanmu di sini..."></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 text-xs text-muted">
+                    <span class="tabular">Panjang: <strong id="writingCountNum" class="text-primary">0</strong> <span id="writingUnitLbl">kata</span></span>
+                    <button type="button" onclick="loadSampleWriting()" class="btn-link">Isi Contoh Latihan</button>
+                  </div>
+                  <button type="button" id="btnEvalWriting" onclick="evaluateWritingPractice()" class="btn-primary">
+                    Evaluasi Berdasarkan Rubrik Resmi
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Rubric Evaluation Column -->
+              <div class="col-span-5 card p-6 stack-4">
+                <h2 class="text-sm font-semibold text-primary">Umpan Balik Rubrik &amp; Penjelasan Sederhana</h2>
+
+                <div id="writingIdleState" class="text-center text-xs text-muted" style="padding: 32px 8px;">
+                  <p>Kirim tulisanmu di panel kiri untuk mendapatkan penilaian 4 kriteria rubrik resmi, penyelamatan kata bahasa Indonesia, dan contoh revisi kalimat yang lebih natural.</p>
+                </div>
+
+                <div id="writingLoadingState" class="hidden stack-3" style="padding: 20px 0;">
+                  <div class="text-xs font-medium text-navy">Memeriksa kesesuaian rubrik resmi &amp; silabus lokal...</div>
+                  <div class="skeleton-line" style="width: 74%;"></div>
+                  <div class="skeleton-line" style="width: 100%;"></div>
+                  <div class="skeleton-block"></div>
+                </div>
+
+                <div id="writingResultState" class="hidden stack-4 text-xs"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.6 SPEAKING COACH & PRONUNCIATION PLAYBACK -->
+          <section id="learn-panel-speaking" role="tabpanel" aria-labelledby="subtab-speaking" hidden="until-found">
+            <div class="card p-6 stack-5" style="max-width: 780px; margin: 0 auto;">
+              <div class="flex flex-wrap items-center justify-between gap-2 section-divider-bottom" style="padding-bottom: 14px;">
+                <div>
+                  <span id="speakingTaskTag" class="kicker">IELTS Speaking / TOEFL Interview</span>
+                  <h2 id="speakingPromptTitle" class="text-base font-semibold text-primary hanzi-text" style="margin-top: 2px;"></h2>
+                </div>
+                <button type="button" onclick="playSpeakingModelAudio()" class="btn-secondary">
+                  <svg class="icon-sm text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Dengar Contoh Jawaban Standar</span>
+                </button>
+              </div>
+
+              <!-- Live Microphone Recorder (16kHz PCM WAV -> CPU faster-whisper int8) -->
+              <div class="card-subtle p-4 split-banner">
+                <div class="stack-2">
+                  <div id="speakingStateLabel" class="text-xs font-semibold text-primary">Mikrofon Lokal Siap (faster-whisper CPU int8 • 0 MB VRAM)</div>
+                  <div class="text-xs text-muted">Target bicara: 15-45 detik dengan alasan yang runtut dan artikulasi jelas.</div>
+                </div>
+                <button type="button" id="btnRecordSpeaking" onclick="toggleSpeakingRecord()" class="btn-primary shrink-0">
+                  <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  <span id="btnRecordText">Mulai Rekam Jawaban</span>
+                </button>
+              </div>
+
+              <!-- Silent / No-Microphone Practice Fallback -->
+              <div class="stack-2" style="padding-top: 4px;">
+                <label for="speakingFallbackInput" class="text-xs font-medium text-secondary">Sedang di tempat tenang tanpa mikrofon? Ketik simulasi ucapanmu untuk dinilai rubrik lisan:</label>
+                <div class="flex flex-col gap-2">
+                  <textarea id="speakingFallbackInput" rows="2" class="editorial-textarea hanzi-text" placeholder="Ketik transkrip jawaban lisanmu atau klik Isi Contoh Ucapan..."></textarea>
+                  <div class="flex items-center justify-between">
+                    <button type="button" onclick="fillSampleSpeakingText()" class="btn-link">Isi Contoh Ucapan</button>
+                    <button type="button" onclick="submitSpeakingTextFallback()" class="btn-secondary">Nilai Simulasi Transkrip</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="speakingResultBox" class="hidden stack-3 text-xs" style="padding-top: 14px; border-top: 1px solid var(--border-subtle);"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: EXAMINATION EXPERIENCE (Distraction-Free Official CBT)    -->
+      <!-- ================================================================= -->
+      <div id="view-exam" class="hidden" style="min-height: 100vh;">
+        <!-- Pre-Exam Selection Lobby -->
+        <div id="examLobby" class="page-container-narrow stack-6">
+          <div class="section-divider-bottom">
+            <div class="kicker">Official Examination Suite</div>
+            <h1 class="text-xl font-semibold text-primary" style="margin-top: 2px;">Pilih Paket Simulasi Ujian Bebas Gangguan</h1>
+            <p class="text-sm text-secondary" style="margin-top: 4px;">Selama ujian berlangsung, sidebar navigasi, bantuan arti kata, Pinyin, dan koreksi instan AI dinonaktifkan sepenuhnya untuk menyamai kondisi ruang ujian CBT resmi.</p>
+          </div>
+
+          <div class="card divide-list" style="overflow: hidden;">
+            <div class="p-5 split-banner">
+              <div class="stack-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge">ETS TOEFL iBT (2026 Format)</span>
+                  <span class="text-xs text-muted tabular">4 Soal Multi-Seksi • 15 Menit</span>
+                </div>
+                <h2 class="text-base font-semibold text-primary">Multistage Adaptive Reading, Campus Listening &amp; Academic Discussion</h2>
+                <p class="text-xs text-secondary">Pelaporan skor ganda resmi: Band 1.0-6.0 (selaras CEFR) + konversi skor 0-120.</p>
+              </div>
+              <button type="button" onclick="launchActiveExam('toefl')" class="btn-primary shrink-0">
+                Mulai Ujian TOEFL
+              </button>
+            </div>
+
+            <div class="p-5 split-banner">
+              <div class="stack-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge">IELTS Academic CBT</span>
+                  <span class="text-xs text-muted tabular">4 Soal Multi-Seksi • 18 Menit</span>
+                </div>
+                <h2 class="text-base font-semibold text-primary">Academic Reading (True / False / Not Given), Section 3 Listening &amp; Task 2</h2>
+                <p class="text-xs text-secondary">Dinilai dengan 4 kriteria resmi IELTS Public Band Descriptors (Band 0-9.0).</p>
+              </div>
+              <button type="button" onclick="launchActiveExam('ielts')" class="btn-primary shrink-0">
+                Mulai Ujian IELTS
+              </button>
+            </div>
+
+            <div class="p-5 split-banner">
+              <div class="stack-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge">CLEC HSK 3.0 CBT</span>
+                  <span class="text-xs text-muted tabular">4 Soal Multi-Seksi • 15 Menit</span>
+                </div>
+                <h2 class="text-base font-semibold text-primary">HSK 3.0 Level 3 — Reading Tanpa Pinyin, Listening Sekali Putar &amp; Komposisi Hanzi</h2>
+                <p class="text-xs text-secondary">Menguji ketepatan kosakata kumulatif CLEC, pembedaan huruf kembar, dan struktur kalimat rencana.</p>
+              </div>
+              <button type="button" onclick="launchActiveExam('hsk3')" class="btn-primary shrink-0">
+                Mulai Ujian HSK 3.0
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Exam Attempts History from SQLite -->
+          <section id="recentExamsSection" class="card hidden" style="overflow: hidden;">
+            <div class="card-header">
+              <h2 class="text-sm font-semibold text-primary">Riwayat Rapor Simulasi Terakhir (SQLite)</h2>
+              <span class="text-xs text-muted">data/lexxora.db</span>
+            </div>
+            <div id="recentExamsTableWrap" style="overflow-x: auto;"></div>
+          </section>
+        </div>
+
+        <!-- Active Distraction-Free CBT Workspace -->
+        <div id="examActiveShell" class="hidden flex-col" style="min-height: 100vh;">
+          <header class="cbt-topbar">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="exitExamToLobby()" class="btn-secondary">
+                Keluar
+              </button>
+              <div>
+                <div id="activeExamTitle" class="text-xs font-semibold text-primary" style="text-transform: uppercase; letter-spacing: 0.04em;">TOEFL iBT CBT</div>
+                <div id="activeExamProgressText" class="text-xs text-muted tabular">Soal 1 dari 4</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="progress-track" style="width: 110px;">
+                <div id="activeExamProgressBar" class="progress-fill" style="width: 25%;"></div>
+              </div>
+
+              <div id="examTimerChip" class="timer-chip tabular">
+                <svg class="icon-sm text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span id="activeExamTimer">15:00</span>
+              </div>
+
+              <button type="button" onclick="openAnswerSheetModal()" class="btn-secondary">
+                Answer Sheet
+              </button>
+
+              <button type="button" id="btnSubmitExamTop" onclick="finishActiveExam()" class="btn-primary">
+                Selesai &amp; Nilai
+              </button>
+            </div>
+          </header>
+
+          <!-- Question Navigation Strip -->
+          <div class="cbt-navstrip">
+            <div id="examQuestionNavPills" class="flex flex-wrap items-center gap-1-5" role="group" aria-label="Navigasi nomor soal"></div>
+            <button type="button" id="btnBookmarkQuestion" onclick="toggleExamBookmark()" class="btn-secondary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span id="bookmarkBtnLabel">Tandai Soal (Bookmark)</span>
+            </button>
+          </div>
+
+          <!-- Split CBT Question Workspace -->
+          <div class="page-container grid-12" style="width: 100%; flex: 1;">
+            <!-- Left: Passage or Single-Play Audio Stimulus -->
+            <div class="col-span-6 card p-6 stack-4">
+              <div id="examStimulusHeader" class="kicker">Reading / Audio Stimulus</div>
+              <div id="examAudioWidget" class="hidden card-subtle p-4 flex items-center justify-between gap-3">
+                <div class="text-xs stack-2">
+                  <div class="font-semibold text-primary">Rekaman Audio Seksi Listening</div>
+                  <div id="examAudioStatus" class="text-muted">Kesempatan putar: 1 kali (sesuai standar CBT resmi)</div>
+                </div>
+                <button type="button" id="examAudioPlayBtn" onclick="playExamStimulusAudio()" class="btn-primary">
+                  Putar Audio
+                </button>
+              </div>
+              <div id="examStimulusBody" class="text-sm text-primary leading-relaxed stack-3 hanzi-text"></div>
+            </div>
+
+            <!-- Right: Question & Answer Input + Prev/Next -->
+            <div class="col-span-6 card p-6 stack-5">
+              <div id="examQuestionPrompt" class="text-sm font-semibold text-primary leading-relaxed hanzi-text"></div>
+              <div id="examAnswerContainer" class="stack-2"></div>
+
+              <div class="flex items-center justify-between" style="padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                <button type="button" id="btnPrevQ" onclick="stepExamQuestion(-1)" class="btn-secondary">
+                  Sebelumnya
+                </button>
+                <button type="button" id="btnNextQ" onclick="stepExamQuestion(1)" class="btn-primary">
+                  Soal Berikutnya
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Exam Results & Performance Analysis -->
+        <div id="examResultsView" class="hidden page-container-narrow stack-6"></div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR (< 768px, Hidden during Active Exam)   -->
+    <!-- =================================================================== -->
+    <nav id="mobileBottomNav" aria-label="Utama seluler" class="mobile-bottom-nav">
+      <button type="button" id="mob-nav-dashboard" aria-current="page" onclick="navigateView('dashboard')" class="mob-nav-btn">
+        <svg class="icon-md" style="margin-bottom: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" id="mob-nav-learn" onclick="navigateView('learn')" class="mob-nav-btn">
+        <svg class="icon-md" style="margin-bottom: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Learn</span>
+      </button>
+      <button type="button" id="mob-nav-srs" onclick="openLearnSubtab('srs')" class="mob-nav-btn">
+        <svg class="icon-md" style="margin-bottom: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v10"/></svg>
+        <span>SRS</span>
+      </button>
+      <button type="button" id="mob-nav-exam" onclick="navigateView('exam')" class="mob-nav-btn">
+        <svg class="icon-md" style="margin-bottom: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>Exams</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ANSWER SHEET MODAL DIALOG (<dialog closedby="any"> + JS Fallback)     -->
+  <!-- ===================================================================== -->
+  <dialog id="answerSheetDialog" closedby="any" aria-labelledby="answerSheetTitle" class="lex-dialog">
+    <div class="p-5 stack-4">
+      <div class="flex items-center justify-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
+        <h2 id="answerSheetTitle" class="text-sm font-semibold text-primary">Ringkasan Lembar Jawaban (Answer Sheet)</h2>
+        <form method="dialog">
+          <button type="submit" class="btn-secondary">Tutup</button>
+        </form>
+      </div>
+      <div id="answerSheetGrid" class="stack-2 text-xs"></div>
+      <div class="flex justify-end gap-2" style="padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+        <button type="button" onclick="document.getElementById('answerSheetDialog').close(); finishActiveExam();" class="btn-primary">
+          Kumpulkan &amp; Nilai Ujian Sekarang
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

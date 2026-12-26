@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexxora — Language Learning &amp; Examination Platform</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body {
+      background-color: #f8f9fa !important;
+      color: #111827 !important;
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: Georgia, "Times New Roman", "PingFang SC", "Noto Serif SC", serif;
+    }
+
+    .hanzi-text {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Ring */
+    button:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #1e3a5f;
+      outline-offset: 2px;
+    }
+
+    /* Modern Web Guidance Tab Indicator (shape + color, zero layout shift) */
+    .subtab-btn {
+      position: relative;
+      transition: color 150ms ease;
+    }
+    .subtab-btn[aria-selected="true"] {
+      color: #111827;
+    }
+    .subtab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 2px solid #1e3a5f;
+    }
+
+    .nav-item[aria-current="page"] {
+      background-color: #eef2f6;
+      color: #1e3a5f;
+      font-weight: 600;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(17, 24, 39, 0.42);
+    }
+
+    @keyframes pulseBar {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .skeleton-pulse {
+      animation: pulseBar 1.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP LEFT NAVIGATION RAIL (Hidden in Distraction-Free Exam Active) -->
+  <!-- ===================================================================== -->
+  <aside id="desktopSidebar" class="hidden md:flex md:w-56 lg:w-60 shrink-0 flex-col justify-between border-r border-gray-200 bg-white min-h-screen sticky top-0">
+    <div class="p-4 space-y-6">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between px-2 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-[#1e3a5f] text-white flex items-center justify-center font-semibold text-xs tracking-wider">
+            LX
+          </div>
+          <div>
+            <div class="text-sm font-semibold tracking-tight text-gray-900 leading-none">Lexxora</div>
+            <div class="text-xs text-gray-500 mt-0.5">Offline EdTech</div>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium" title="Local GGUF &amp; CPU Audio Ready">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          Local
+        </span>
+      </div>
+
+      <!-- Language Track Switcher -->
+      <div class="space-y-1.5">
+        <label class="px-2 text-xs font-medium text-gray-500 uppercase tracking-wider block">Active Track</label>
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-gray-100 border border-gray-200" role="group" aria-label="Choose study language">
+          <button type="button" id="sideLangEn" onclick="switchTrack('en')" class="px-2.5 py-1.5 rounded-md text-xs font-medium transition">
+            English
+          </button>
+          <button type="button" id="sideLangZh" onclick="switchTrack('zh')" class="px-2.5 py-1.5 rounded-md text-xs font-medium transition">
+            Mandarin
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary navigation" class="space-y-1">
+        <button type="button" id="nav-dashboard" aria-current="page" onclick="navigateView('dashboard')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" id="nav-learn" onclick="navigateView('learn')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Learning Studio</span>
+        </button>
+
+        <button type="button" id="nav-srs" onclick="openLearnSubtab('srs')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v10"/></svg>
+            <span>SRS Review</span>
+          </span>
+          <span id="sidebarSrsBadge" class="tabular px-1.5 py-0.5 rounded bg-gray-100 border border-gray-200 text-gray-700 text-xs font-medium">3</span>
+        </button>
+
+        <button type="button" id="nav-exam" onclick="navigateView('exam')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Mock Exams</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Local Hardware Runtime Footer -->
+    <div class="p-4 border-t border-gray-200 space-y-2 text-xs text-gray-500">
+      <div class="flex items-center justify-between">
+        <span class="font-medium text-gray-700">Qwen 2.5 7B GGUF</span>
+        <span class="tabular text-gray-600">5.2 / 6.0 GB</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">
+        <div class="h-full bg-[#1e3a5f]" style="width: 86%"></div>
+      </div>
+      <div class="text-xs text-gray-500 truncate">CPU Audio: Whisper int8 + Piper</div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE TOP HEADER (Optimized Compact Hierarchy < 768px)               -->
+  <!-- ===================================================================== -->
+  <header id="mobileTopBar" class="md:hidden sticky top-0 z-30 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-md bg-[#1e3a5f] text-white flex items-center justify-center font-semibold text-xs">LX</div>
+      <span class="font-semibold text-sm text-gray-900">Lexxora</span>
+    </div>
+    <div class="flex items-center gap-1 p-0.5 rounded-lg bg-gray-100 border border-gray-200">
+      <button type="button" id="mobLangEn" onclick="switchTrack('en')" class="px-2.5 py-1 rounded-md text-xs font-medium">EN</button>
+      <button type="button" id="mobLangZh" onclick="switchTrack('zh')" class="px-2.5 py-1 rounded-md text-xs font-medium">中文</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT WORKSPACE                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 min-w-0 pb-20 md:pb-8">
+
+    <!-- Status Notification Banner (Functional Feedback) -->
+    <div id="statusToast" role="status" aria-live="polite" class="hidden fixed bottom-16 md:bottom-6 right-4 z-40 max-w-md rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm flex items-center gap-3 text-xs text-gray-800">
+      <span class="w-2 h-2 rounded-full bg-[#1e3a5f] shrink-0"></span>
+      <span id="statusToastText" class="font-medium"></span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: DASHBOARD                                                   -->
+    <!-- =================================================================== -->
+    <div id="view-dashboard" class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+      <!-- Personalized Editorial Welcome & Key Operational Metrics -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-gray-200">
+        <div class="space-y-1">
+          <div class="text-xs font-medium uppercase tracking-wider text-gray-500" id="dashTrackKicker">English Certification Track • Verified Syllabus</div>
+          <h1 class="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight" id="dashWelcomeTitle">Selamat sore, Ihsan. Mari lanjutkan persiapan menuju CEFR B2.</h1>
+          <p class="text-sm text-gray-600" id="dashWelcomeSub">Target aktif: IELTS Academic Band 6.5 (setara TOEFL iBT 2026 Band 4.5 / ~86). Sistem telah menyesuaikan latihan hari ini pada 2 area kelemahanmu.</p>
+        </div>
+
+        <!-- Restrained Streak & Daily Goal Summary -->
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <div class="px-4 py-2.5 rounded-xl bg-white border border-gray-200 flex items-center gap-3">
+            <div>
+              <div class="text-xs text-gray-500">Study Streak</div>
+              <div class="text-sm font-semibold text-gray-900 tabular" id="streakValue">12 Hari Beruntun</div>
+            </div>
+            <div class="flex items-center gap-1" aria-label="Aktivitas 7 hari terakhir">
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-[#1e3a5f]"></span>
+              <span class="w-2 h-5 rounded-sm bg-emerald-600" title="Hari ini aktif"></span>
+            </div>
+          </div>
+
+          <div class="px-4 py-2.5 rounded-xl bg-white border border-gray-200 min-w-[168px]">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500">Target Harian</span>
+              <span id="dailyGoalNumbers" class="font-semibold text-gray-900 tabular">20 / 30 mnt</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-gray-100 mt-2 overflow-hidden">
+              <div id="dailyGoalBar" class="h-full bg-[#1e3a5f] transition-all duration-200" style="width: 67%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focal Module: Continue Learning (Editorial Split Banner, Not Generic Card Grid) -->
+      <section class="rounded-xl bg-white border border-gray-200 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-gray-100 text-gray-800 font-medium" id="continueUnitCode">UNIT B1.08</span>
+            <span class="text-gray-500" id="continueModuleType">Writing &amp; Grammar • Estimasi 10 menit</span>
+          </div>
+          <h2 class="text-lg font-semibold text-gray-900" id="continueTitle">Menyusun Alasan Akademik &amp; Bentuk Kata Kerja "-ing" sebagai Subjek</h2>
+          <p class="text-sm text-gray-600 leading-relaxed" id="continueDesc">Penjelasan langkah demi langkah dengan bahasa sehari-hari (tanpa istilah tata bahasa rumit) untuk memperbaiki kesalahan terseringmu pada sesi esai kemarin.</p>
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-44 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+              <div id="continueBar" class="h-full bg-[#1e3a5f]" style="width: 65%"></div>
+            </div>
+            <span class="text-xs text-gray-500 tabular" id="continuePct">65% selesai</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="resumePrimaryLesson()" class="px-4 py-2.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-sm font-medium transition flex items-center gap-2">
+            <span>Lanjutkan Materi</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Asymmetric 12-Column Functional Workspace (8 Left / 4 Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT 8 COLUMNS: Recommended Exercises List + Weekly Learning Analytics -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- Recommended Exercises (Structured Action Table/Rows driven by Adaptive Engine) -->
+          <section class="rounded-xl bg-white border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-gray-900">Rekomendasi Latihan Adaptif Hari Ini</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Dipilih otomatis berdasarkan catatan kesalahan &amp; jadwal pengulangan SRS.</p>
+              </div>
+              <span class="text-xs text-gray-500 tabular">Auto-adjusted</span>
+            </div>
+            <div id="recommendedList" class="divide-y divide-gray-200"></div>
+          </section>
+
+          <!-- Weekly Learning Analytics (Functional SVG Chart + Real Metrics) -->
+          <section class="rounded-xl bg-white border border-gray-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-gray-900">Analitik Belajar Mingguan</h3>
+                <p class="text-xs text-gray-500 mt-0.5">Durasi latihan efektif (menit) dan rata-rata ketepatan jawaban 7 hari terakhir.</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs tabular">
+                <div><span class="text-gray-500">Total Minggu Ini:</span> <strong class="text-gray-900" id="weeklyTotalMin">185 mnt</strong></div>
+                <div><span class="text-gray-500">Akurasi:</span> <strong class="text-emerald-700" id="weeklyAccuracy">82%</strong></div>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto pt-2">
+              <svg id="weeklyChartSvg" viewBox="0 0 560 150" class="w-full min-w-[420px] h-36" role="img" aria-label="Grafik menit belajar Senin sampai Minggu"></svg>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT 4 COLUMNS: Daily Learning Goals + Skill Proficiency + Upcoming Mock Exams -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Daily Learning Goals Checklist -->
+          <section class="rounded-xl bg-white border border-gray-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-gray-900">Misi Belajar Harian</h3>
+              <span id="goalChecklistCount" class="text-xs font-medium text-gray-500 tabular">1 / 3 selesai</span>
+            </div>
+            <ul id="dailyGoalsList" class="space-y-2.5 text-xs"></ul>
+          </section>
+
+          <!-- Skill Proficiency Breakdown -->
+          <section class="rounded-xl bg-white border border-gray-200 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-gray-900">Pemetaan Kemahiran Skill</h3>
+              <span id="overallProficiencyTag" class="px-2 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-medium tabular">CEFR B1+</span>
+            </div>
+            <div id="skillBreakdownList" class="space-y-3"></div>
+          </section>
+
+          <!-- Upcoming Mock Exams -->
+          <section class="rounded-xl bg-white border border-gray-200 p-5 space-y-3">
+            <div>
+              <h3 class="text-sm font-semibold text-gray-900">Simulasi Ujian Terjadwal</h3>
+              <p class="text-xs text-gray-500 mt-0.5">Uji kesiapan tanpa bantuan AI dalam batas waktu resmi.</p>
+            </div>
+            <div id="upcomingExamsList" class="space-y-2.5"></div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: LEARNING STUDIO (6 Dedicated Interfaces + SRS)              -->
+    <!-- =================================================================== -->
+    <div id="view-learn" class="hidden max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+      <!-- Header + Horizontal Sub-Navigation Tabs -->
+      <div class="space-y-4 border-b border-gray-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div id="learnHeaderKicker" class="text-xs font-medium uppercase tracking-wider text-gray-500">English Learning Studio • CEFR B1 -&gt; B2</div>
+            <h1 class="text-xl font-semibold text-gray-900">Ruang Belajar Terstruktur</h1>
+          </div>
+          <div class="text-xs text-gray-500">Penjelasan disusun ramah pemula • Bebas jargon linguistik</div>
+        </div>
+
+        <div id="learnSubTablist" role="tablist" aria-label="Modul keterampilan bahasa" class="flex overflow-x-auto whitespace-nowrap gap-6">
+          <button type="button" role="tab" id="subtab-srs" aria-selected="true" tabindex="0" onclick="selectLearnTab('srs')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            SRS Flashcards
+          </button>
+          <button type="button" role="tab" id="subtab-grammar" aria-selected="false" tabindex="-1" onclick="selectLearnTab('grammar')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            Grammar Lesson
+          </button>
+          <button type="button" role="tab" id="subtab-listening" aria-selected="false" tabindex="-1" onclick="selectLearnTab('listening')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            Listening
+          </button>
+          <button type="button" role="tab" id="subtab-reading" aria-selected="false" tabindex="-1" onclick="selectLearnTab('reading')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            Reading
+          </button>
+          <button type="button" role="tab" id="subtab-writing" aria-selected="false" tabindex="-1" onclick="selectLearnTab('writing')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            Writing Grader
+          </button>
+          <button type="button" role="tab" id="subtab-speaking" aria-selected="false" tabindex="-1" onclick="selectLearnTab('speaking')" class="subtab-btn pb-3 text-sm font-medium text-gray-500">
+            Speaking Coach
+          </button>
+        </div>
+      </div>
+
+      <!-- 2.1 VOCABULARY FLASHCARDS & SPACED REPETITION (SRS) -->
+      <section id="learn-panel-srs" role="tabpanel" aria-labelledby="subtab-srs">
+        <div id="srsActiveContainer" class="max-w-2xl mx-auto space-y-4">
+          <div class="flex items-center justify-between text-xs text-gray-500">
+            <span id="srsDeckLabel">Academic Word List &amp; High-Frequency Exam Vocabulary</span>
+            <span id="srsQueueCounter" class="tabular font-medium text-gray-800">Kartu 1 dari 3 jatuh tempo</span>
+          </div>
+
+          <!-- Flashcard Surface -->
+          <div class="rounded-xl bg-white border border-gray-200 p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+              <div class="space-y-1">
+                <span id="srsLevelTag" class="inline-block px-2 py-0.5 rounded bg-gray-100 text-gray-700 text-xs font-medium">CEFR B2 • IELTS / TOEFL Core</span>
+                <h2 id="srsFrontWord" class="text-2xl sm:text-3xl font-semibold text-gray-900 hanzi-text pt-1">commute</h2>
+                <div id="srsPronunciation" class="text-sm text-gray-500 font-mono">/kəˈmjuːt/</div>
+              </div>
+
+              <!-- Pronunciation Playback Button -->
+              <button type="button" onclick="playPronunciation('srs')" class="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-medium text-gray-700 flex items-center gap-2 transition">
+                <svg class="w-4 h-4 text-[#1e3a5f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Putar Pelafalan</span>
+              </button>
+            </div>
+
+            <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 space-y-1">
+              <div class="text-xs font-medium text-gray-500">Contoh Konteks Kalimat Ujian:</div>
+              <p id="srsExampleSentence" class="text-sm text-gray-800 hanzi-text"></p>
+            </div>
+
+            <!-- Answer Reveal Area -->
+            <div id="srsBackArea" class="hidden pt-4 border-t border-gray-200 space-y-3">
+              <div>
+                <div class="text-xs font-medium text-gray-500">Arti &amp; Cara Pakai untuk Orang Awam:</div>
+                <p id="srsMeaningId" class="text-base font-semibold text-gray-900 mt-0.5"></p>
+                <p id="srsLaymanNote" class="text-sm text-gray-600 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Flip Button vs SRS Interval Rating Buttons -->
+            <div id="srsRevealBtnWrap">
+              <button type="button" onclick="revealSrsCard()" class="w-full py-2.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-sm font-medium transition">
+                Tampilkan Arti &amp; Penjelasan
+              </button>
+            </div>
+
+            <div id="srsRateBtnsWrap" class="hidden space-y-2">
+              <div class="text-xs text-gray-500 text-center">Seberapa mudah kamu mengingat kata ini? (Menentukan jadwal ulang otomatis)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="rateSrsCard('again')" class="p-2.5 rounded-lg border border-gray-200 hover:border-red-300 hover:bg-red-50 text-left transition">
+                  <div class="text-xs font-semibold text-red-700">Ulangi</div>
+                  <div class="text-xs text-gray-500 tabular">&lt; 10 menit</div>
+                </button>
+                <button type="button" onclick="rateSrsCard('hard')" class="p-2.5 rounded-lg border border-gray-200 hover:border-amber-300 hover:bg-amber-50 text-left transition">
+                  <div class="text-xs font-semibold text-amber-800">Agak Sulit</div>
+                  <div class="text-xs text-gray-500 tabular">1 hari</div>
+                </button>
+                <button type="button" onclick="rateSrsCard('good')" class="p-2.5 rounded-lg border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50 text-left transition">
+                  <div class="text-xs font-semibold text-emerald-800">Ingat</div>
+                  <div class="text-xs text-gray-500 tabular">3 hari</div>
+                </button>
+                <button type="button" onclick="rateSrsCard('easy')" class="p-2.5 rounded-lg border border-gray-200 hover:border-[#1e3a5f] hover:bg-gray-50 text-left transition">
+                  <div class="text-xs font-semibold text-[#1e3a5f]">Sangat Mudah</div>
+                  <div class="text-xs text-gray-500 tabular">7 hari</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meaningful Empty State when SRS Queue Finishes -->
+        <div id="srsEmptyState" class="hidden max-w-lg mx-auto rounded-xl bg-white border border-gray-200 p-8 text-center space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-base font-semibold text-gray-900">Seluruh Kartu Jatuh Tempo Hari Ini Selesai</h3>
+            <p class="text-sm text-gray-600">Memori jangka panjangmu sudah diperbarui. Kamu bisa lanjut ke latihan Grammar atau memuat batch kosakata tambahan.</p>
+          </div>
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="resetSrsDemo()" class="px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-medium text-gray-700">
+              Muat Batch Tambahan (3 Kartu)
+            </button>
+            <button type="button" onclick="selectLearnTab('grammar')" class="px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium">
+              Lanjut ke Grammar Lesson
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.2 GRAMMAR LESSON (Layman-Friendly Editorial Guide + Quick Check) -->
+      <section id="learn-panel-grammar" role="tabpanel" aria-labelledby="subtab-grammar" hidden="until-found">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="grammarArticleBox" class="lg:col-span-7 rounded-xl bg-white border border-gray-200 p-6 space-y-4"></div>
+          <div id="grammarCheckBox" class="lg:col-span-5 rounded-xl bg-white border border-gray-200 p-6 space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- 2.3 LISTENING EXERCISE (Custom Player + Speed Control + Comprehension) -->
+      <section id="learn-panel-listening" role="tabpanel" aria-labelledby="subtab-listening" hidden="until-found">
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="rounded-xl bg-white border border-gray-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span id="listenBadge" class="text-xs font-medium text-gray-500 uppercase tracking-wider">TOEFL / IELTS Campus Dialogue • Offline CPU TTS</span>
+                <h2 id="listenTitle" class="text-base font-semibold text-gray-900 mt-0.5">Percakapan Penjadwalan Riset Perpustakaan</h2>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="text-gray-500">Kecepatan:</span>
+                <button type="button" id="speedSlowBtn" onclick="setAudioSpeed('0.85x')" class="px-2 py-1 rounded border border-gray-200 text-gray-600 font-medium">0.85x Pemula</button>
+                <button type="button" id="speedNormBtn" onclick="setAudioSpeed('1.0x')" class="px-2 py-1 rounded border border-[#1e3a5f] bg-[#eef2f6] text-[#1e3a5f] font-medium">1.0x Standar Tes</button>
+              </div>
+            </div>
+
+            <!-- Functional Audio Player Bar -->
+            <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 flex items-center gap-4">
+              <button type="button" id="listenPlayBtn" onclick="toggleListeningAudio()" class="w-10 h-10 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white flex items-center justify-center shrink-0 transition" aria-label="Putar atau jeda audio latihan">
+                <svg id="listenPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <div class="flex-1 space-y-1.5">
+                <div class="w-full h-2 rounded-full bg-gray-200 overflow-hidden">
+                  <div id="listenProgressFill" class="h-full bg-[#1e3a5f] transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-500 tabular">
+                  <span id="listenTimeCurrent">00:00</span>
+                  <span id="listenTimeTotal">00:38</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="listenQuestionArea" class="space-y-3 pt-2"></div>
+
+            <div class="pt-2 border-t border-gray-200 flex items-center justify-between">
+              <button type="button" onclick="toggleListeningTranscript()" class="text-xs font-medium text-[#1e3a5f] hover:underline">
+                Tampilkan / Sembunyikan Transkrip &amp; Terjemahan
+              </button>
+              <span class="text-xs text-gray-500">Tips: Dengarkan minimal 1x tanpa melihat teks.</span>
+            </div>
+
+            <div id="listenTranscriptBox" class="hidden p-4 rounded-lg bg-gray-50 border border-gray-200 text-xs space-y-2 leading-relaxed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.4 READING COMPREHENSION (Editorial Split-Pane) -->
+      <section id="learn-panel-reading" role="tabpanel" aria-labelledby="subtab-reading" hidden="until-found">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <article class="lg:col-span-7 rounded-xl bg-white border border-gray-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
+              <span id="readingMeta" class="text-xs font-medium uppercase tracking-wider text-gray-500">Academic Passage • CEFR B2</span>
+              <button type="button" id="readingHelperBtn" onclick="toggleReadingGloss()" class="px-2.5 py-1 rounded-md border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                Tampilkan Bantuan Kata Kunci
+              </button>
+            </div>
+            <h2 id="readingTitle" class="text-lg font-semibold text-gray-900"></h2>
+            <div id="readingBody" class="space-y-3 text-sm sm:text-base text-gray-800 leading-relaxed font-editorial hanzi-text"></div>
+            <div id="readingGlossBox" class="hidden p-3.5 rounded-lg bg-gray-50 border border-gray-200 text-xs space-y-1.5"></div>
+          </article>
+
+          <div id="readingQuizBox" class="lg:col-span-5 rounded-xl bg-white border border-gray-200 p-6 space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- 2.5 WRITING PRACTICE & OFFICIAL RUBRIC GRADER -->
+      <section id="learn-panel-writing" role="tabpanel" aria-labelledby="subtab-writing" hidden="until-found">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 rounded-xl bg-white border border-gray-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="writingTaskBadge" class="px-2.5 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-medium">TOEFL Academic Discussion / IELTS Task 2</span>
+              <span class="text-xs text-gray-500">Boleh ketik campur B. Indonesia jika lupa satu kata</span>
+            </div>
+            <p id="writingPromptText" class="text-sm text-gray-800 leading-relaxed font-medium"></p>
+
+            <textarea id="writingInput" oninput="updateWritingCount()" rows="6" class="w-full rounded-lg border border-gray-300 bg-white p-3.5 text-sm text-gray-900 leading-relaxed focus:border-[#1e3a5f]" placeholder="Tulis jawabanmu di sini..."></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-xs text-gray-500">
+                <span class="tabular">Panjang: <strong id="writingCountNum" class="text-gray-900">0</strong> kata/karakter</span>
+                <button type="button" onclick="loadSampleWriting()" class="text-[#1e3a5f] font-medium hover:underline">Isi Contoh Latihan</button>
+              </div>
+              <button type="button" id="btnEvalWriting" onclick="evaluateWritingPractice()" class="px-4 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium transition">
+                Evaluasi Berdasarkan Rubrik Resmi
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Feedback Column with Meaningful Loading State -->
+          <div class="lg:col-span-5 rounded-xl bg-white border border-gray-200 p-6 space-y-4">
+            <h3 class="text-sm font-semibold text-gray-900">Umpan Balik Rubrik &amp; Penjelasan Sederhana</h3>
+
+            <div id="writingIdleState" class="py-8 text-center space-y-2 text-xs text-gray-500">
+              <p>Kirim tulisanmu di panel kiri untuk mendapatkan estimasi skor resmi, perbaikan bebas jargon, dan contoh kalimat yang lebih natural.</p>
+            </div>
+
+            <div id="writingLoadingState" class="hidden py-6 space-y-3">
+              <div class="text-xs font-medium text-[#1e3a5f]">Qwen 2.5 7B (Local GPU) sedang memeriksa rubrik resmi...</div>
+              <div class="h-3 bg-gray-200 rounded skeleton-pulse w-3/4"></div>
+              <div class="h-3 bg-gray-200 rounded skeleton-pulse w-full"></div>
+              <div class="h-20 bg-gray-100 rounded skeleton-pulse w-full"></div>
+            </div>
+
+            <div id="writingResultState" class="hidden space-y-4 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.6 SPEAKING PRACTICE & PRONUNCIATION PLAYBACK -->
+      <section id="learn-panel-speaking" role="tabpanel" aria-labelledby="subtab-speaking" hidden="until-found">
+        <div class="max-w-3xl mx-auto rounded-xl bg-white border border-gray-200 p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
+            <div>
+              <span id="speakingTaskTag" class="text-xs font-medium uppercase tracking-wider text-gray-500">IELTS Speaking Part 1–2 / TOEFL Interview</span>
+              <h2 id="speakingPromptTitle" class="text-base font-semibold text-gray-900 mt-0.5"></h2>
+            </div>
+            <button type="button" onclick="playPronunciation('speaking')" class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-medium text-gray-700 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#1e3a5f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Dengar Contoh Jawaban Standar</span>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="speakingStateLabel" class="text-xs font-semibold text-gray-900">Mikrofon Lokal Siap (faster-whisper CPU int8)</div>
+              <div class="text-xs text-gray-500">Target bicara: 30–45 detik dengan alasan yang runtut.</div>
+            </div>
+            <button type="button" id="btnRecordSpeaking" onclick="toggleSpeakingRecord()" class="px-4 py-2.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium flex items-center gap-2 shrink-0 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <span id="btnRecordText">Mulai Rekam Jawaban</span>
+            </button>
+          </div>
+
+          <div id="speakingResultBox" class="hidden space-y-3 pt-2 border-t border-gray-200 text-xs"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: EXAMINATION EXPERIENCE (Distraction-Free Official CBT)      -->
+    <!-- =================================================================== -->
+    <div id="view-exam" class="hidden min-h-screen bg-[#f8f9fa]">
+
+      <!-- Pre-Exam Selection Lobby -->
+      <div id="examLobby" class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <div class="pb-4 border-b border-gray-200">
+          <div class="text-xs font-medium uppercase tracking-wider text-gray-500">Official Examination Suite</div>
+          <h1 class="text-xl font-semibold text-gray-900 mt-0.5">Pilih Paket Simulasi Ujian Bebas Gangguan</h1>
+          <p class="text-sm text-gray-600 mt-1">Selama ujian berlangsung, sidebar navigasi, bantuan arti kata, Pinyin, dan koreksi instan AI dinonaktifkan sepenuhnya untuk menyamai kondisi ruang ujian resmi.</p>
+        </div>
+
+        <div class="divide-y divide-gray-200 rounded-xl bg-white border border-gray-200 overflow-hidden">
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-medium">ETS TOEFL iBT (2026 Format)</span>
+                <span class="text-xs text-gray-500 tabular">3 Soal Mini-Section • 12 Menit</span>
+              </div>
+              <h2 class="text-base font-semibold text-gray-900">Multistage Reading, Campus Listening &amp; Academic Discussion</h2>
+              <p class="text-xs text-gray-600">Pelaporan skor ganda resmi: Band 1.0–6.0 (selaras CEFR) + konversi skor 0–120.</p>
+            </div>
+            <button type="button" onclick="launchActiveExam('toefl')" class="px-4 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium shrink-0">
+              Mulai Ujian TOEFL
+            </button>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-medium">IELTS Academic CBT</span>
+                <span class="text-xs text-gray-500 tabular">3 Soal Mini-Section • 15 Menit</span>
+              </div>
+              <h2 class="text-base font-semibold text-gray-900">Academic Reading (True/False/Not Given), Listening &amp; Task 2</h2>
+              <p class="text-xs text-gray-600">Dinilai dengan 4 kriteria resmi IELTS Public Band Descriptors (Band 0–9.0).</p>
+            </div>
+            <button type="button" onclick="launchActiveExam('ielts')" class="px-4 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium shrink-0">
+              Mulai Ujian IELTS
+            </button>
+          </div>
+
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-medium">CLEC HSK 3.0 CBT</span>
+                <span class="text-xs text-gray-500 tabular">3 Soal Mini-Section • 12 Menit</span>
+              </div>
+              <h2 class="text-base font-semibold text-gray-900">HSK 3.0 Level 3 — Listening, Reading Tanpa Pinyin &amp; Penulisan Hanzi</h2>
+              <p class="text-xs text-gray-600">Menguji ketepatan kosakata kumulatif 1.000 kata dan struktur kalimat resmi CLEC.</p>
+            </div>
+            <button type="button" onclick="launchActiveExam('hsk3')" class="px-4 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium shrink-0">
+              Mulai Ujian HSK 3.0
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Distraction-Free CBT Workspace -->
+      <div id="examActiveShell" class="hidden flex flex-col min-h-screen">
+        <!-- Top Distraction-Free CBT Control Bar -->
+        <header class="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="exitExamToLobby()" class="px-2.5 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-medium text-gray-700">
+              Keluar
+            </button>
+            <div>
+              <div id="activeExamTitle" class="text-xs font-semibold text-gray-900 uppercase tracking-wider">TOEFL iBT CBT</div>
+              <div id="activeExamProgressText" class="text-xs text-gray-500 tabular">Soal 1 dari 3</div>
+            </div>
+          </div>
+
+          <!-- Linear Progress + Countdown Timer + Answer Sheet Trigger -->
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:block w-28 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+              <div id="activeExamProgressBar" class="h-full bg-[#1e3a5f] transition-all duration-200" style="width: 33%"></div>
+            </div>
+
+            <div id="examTimerChip" class="px-3 py-1.5 rounded-lg bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-900 tabular flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span id="activeExamTimer">12:00</span>
+            </div>
+
+            <button type="button" onclick="openAnswerSheetModal()" class="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-medium text-gray-800">
+              Answer Sheet
+            </button>
+
+            <button type="button" onclick="finishActiveExam()" class="px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162c49] text-white text-xs font-medium">
+              Selesai &amp; Nilai
+            </button>
+          </div>
+        </header>
+
+        <!-- Question Navigation Strip -->
+        <div class="bg-gray-50 border-b border-gray-200 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div id="examQuestionNavPills" class="flex items-center gap-1.5"></div>
+          <button type="button" id="btnBookmarkQuestion" onclick="toggleExamBookmark()" class="px-2.5 py-1 rounded-md border border-gray-200 bg-white text-xs font-medium text-gray-700 flex items-center gap-1.5 hover:bg-gray-50">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="bookmarkBtnLabel">Tandai Soal (Bookmark)</span>
+          </button>
+        </div>
+
+        <!-- Split CBT Question Workspace -->
+        <div class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Passage or Single-Play Audio Stimulus -->
+          <div class="lg:col-span-6 rounded-xl bg-white border border-gray-200 p-6 space-y-4">
+            <div id="examStimulusHeader" class="text-xs font-medium uppercase tracking-wider text-gray-500">Reading / Audio Stimulus</div>
+            <div id="examAudioWidget" class="hidden p-4 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between gap-3">
+              <div class="text-xs">
+                <div class="font-semibold text-gray-900">Rekaman Audio Seksi Listening</div>
+                <div id="examAudioStatus" class="text-gray-500">Kesempatan putar: 1 kali (sesuai standar ujian resmi)</div>
+              </div>
+              <button type="button" id="examAudioPlayBtn" onclick="playExamStimulusAudio()" class="px-3 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium">
+                Putar Audio
+              </button>
+            </div>
+            <div id="examStimulusBody" class="text-sm text-gray-800 leading-relaxed space-y-3 hanzi-text"></div>
+          </div>
+
+          <!-- Right: Question & Answer Input + Prev/Next -->
+          <div class="lg:col-span-6 rounded-xl bg-white border border-gray-200 p-6 space-y-5">
+            <div id="examQuestionPrompt" class="text-sm font-semibold text-gray-900 leading-relaxed hanzi-text"></div>
+            <div id="examAnswerContainer" class="space-y-2.5"></div>
+
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+              <button type="button" id="btnPrevQ" onclick="stepExamQuestion(-1)" class="px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                Sebelumnya
+              </button>
+              <button type="button" id="btnNextQ" onclick="stepExamQuestion(1)" class="px-3.5 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium hover:bg-[#162c49]">
+                Soal Berikutnya
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Exam Results & Performance Analysis -->
+      <div id="examResultsView" class="hidden max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6"></div>
+
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (< 768px, Hidden during Active Exam)     -->
+  <!-- ===================================================================== -->
+  <nav id="mobileBottomNav" aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-gray-200 grid grid-cols-4 py-1.5 px-2">
+    <button type="button" id="mob-nav-dashboard" onclick="navigateView('dashboard')" class="flex flex-col items-center py-1 text-xs font-medium text-[#1e3a5f]">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" id="mob-nav-learn" onclick="navigateView('learn')" class="flex flex-col items-center py-1 text-xs font-medium text-gray-500">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Learn</span>
+    </button>
+    <button type="button" id="mob-nav-srs" onclick="openLearnSubtab('srs')" class="flex flex-col items-center py-1 text-xs font-medium text-gray-500">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v10"/></svg>
+      <span>SRS</span>
+    </button>
+    <button type="button" id="mob-nav-exam" onclick="navigateView('exam')" class="flex flex-col items-center py-1 text-xs font-medium text-gray-500">
+      <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Exams</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- ANSWER SHEET MODAL DIALOG (<dialog closedby="any"> + JS Fallback)     -->
+  <!-- ===================================================================== -->
+  <dialog id="answerSheetDialog" closedby="any" aria-labelledby="answerSheetTitle" class="rounded-2xl border border-gray-200 bg-white text-gray-900 p-0 w-11/12 max-w-md shadow-lg">
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h2 id="answerSheetTitle" class="text-sm font-semibold text-gray-900">Ringkasan Lembar Jawaban (Answer Sheet)</h2>
+        <form method="dialog">
+          <button type="submit" class="px-2.5 py-1 rounded-md border border-gray-200 text-xs font-medium text-gray-600 hover:bg-gray-50">Tutup</button>
+        </form>
+      </div>
+      <div id="answerSheetGrid" class="space-y-2 text-xs"></div>
+      <div class="pt-3 border-t border-gray-200 flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('answerSheetDialog').close(); finishActiveExam();" class="px-4 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium">
+          Kumpulkan Ujian Sekarang
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // STATE & VERIFIED EDUCATIONAL CONTENT (English & Mandarin HSK 3.0)
+    // =========================================================================
+    var state = {
+      track: 'en',
+      view: 'dashboard',
+      learnTab: 'srs',
+      dailyMinutes: 20,
+      goalsDone: { srs: false, grammar: true, output: false },
+      srsIndex: 0,
+      listeningPlaying: false,
+      listeningProgress: 0,
+      listeningTimer: null,
+      audioSpeed: '1.0x',
+      speakingRecording: false,
+      exam: {
+        active: false,
+        type: 'toefl',
+        qIndex: 0,
+        secondsLeft: 720,
+        timerId: null,
+        audioUsed: false,
+        answers: {},
+        bookmarks: {}
+      }
+    };
+
+    var TRACK_DATA = {
+      en: {
+        kicker: 'English Certification Track • ETS TOEFL iBT 2026 / IELTS / CEFR',
+        welcomeTitle: 'Selamat sore, Ihsan. Mari lanjutkan penguatan menuju CEFR B2.',
+        welcomeSub: 'Target aktif: IELTS Academic Band 6.5 (setara TOEFL iBT 2026 Band 4.5 / ~86). Materi hari ini difokuskan pada kohesi argumen dan ketepatan subjek kata kerja.',
+        overallTag: 'CEFR B1+ (IELTS 5.5)',
+        unitCode: 'UNIT B1.08',
+        unitMeta: 'Grammar & Academic Writing • Estimasi 10 menit',
+        unitTitle: 'Menggunakan Bentuk "-ing" sebagai Topik Kalimat & Kata Penghubung Alasan',
+        unitDesc: 'Penjelasan sederhana bebas istilah rumit untuk memperbaiki pola kalimat opini pada TOEFL Academic Discussion dan IELTS Writing Task 2.',
+        weeklyMinutes: [22, 30, 25, 35, 18, 35, 20],
+        skills: [
+          { name: 'Reading Comprehension', level: 'CEFR B2 • IELTS 6.0', pct: 72 },
+          { name: 'Listening Academic', level: 'CEFR B1+ • IELTS 5.5', pct: 64 },
+          { name: 'Writing Task 1 & 2', level: 'CEFR B1 • IELTS 5.0', pct: 54 },
+          { name: 'Speaking Fluency', level: 'CEFR B1+ • IELTS 5.5', pct: 60 }
+        ],
+        recommended: [
+          { title: 'Perbaikan Kalimat Opini: Subjek Aktivitas (-ing) & Jamak Umum', tag: 'Kelemahan Terdeteksi (3x)', duration: '6 mnt', targetTab: 'grammar' },
+          { title: '3 Kartu Kosakata Akademik Jatuh Tempo (AWL Sublist 1-2)', tag: 'Jadwal SRS Hari Ini', duration: '4 mnt', targetTab: 'srs' },
+          { title: 'Latihan Menulis Pendek: Kuliah Daring vs Tatap Muka', tag: 'TOEFL / IELTS Rubric', duration: '10 mnt', targetTab: 'writing' }
+        ],
+        upcomingExams: [
+          { id: 'toefl', name: 'TOEFL iBT Adaptive Mini-Section', meta: '12 mnt • Band 1.0–6.0 & 0–120' },
+          { id: 'ielts', name: 'IELTS Academic Reading & Task 2', meta: '15 mnt • Public Band Rubric' }
+        ],
+        srsDeckName: 'Academic Word List (Coxhead) & High-Utility Exam Verbs',
+        srsCards: [
+          {
+            level: 'CEFR B2 • IELTS / TOEFL Core',
+            word: 'commute',
+            pron: '/kəˈmjuːt/',
+            example: 'Flexible online lectures allow university students to save two hours of daily commute.',
+            meaning: 'Perjalanan rutin pulang-pergi (ke kampus atau tempat kerja)',
+            note: 'Sangat sering dipakai di IELTS Speaking & Writing saat membahas transportasi kota, kerja jarak jauh, atau kuliah daring.'
+          },
+          {
+            level: 'CEFR B2 • Academic Word List',
+            word: 'consequently',
+            pron: '/ˈkɒnsɪkwəntli/',
+            example: 'Public transit fares increased; consequently, more residents switched to bicycles.',
+            meaning: 'Akibatnya / Oleh karena itu (penghubung hasil resmi)',
+            note: 'Pengganti kata "so" yang jauh lebih rapi untuk menaikkan nilai Coherence & Cohesion pada esai.'
+          },
+          {
+            level: 'CEFR B2 • Academic Word List',
+            word: 'viable',
+            pron: '/ˈvaɪəbl/',
+            example: 'Solar microgrids offer a viable solution for remote island communities.',
+            meaning: 'Layak dijalankan / dapat berhasil secara praktis',
+            note: 'Gunakan pasangan kata "a viable alternative/solution" ketika memberi solusi di paragraf kedua esai.'
+          }
+        ],
+        grammar: {
+          title: 'Mengubah Kata Kerja Menjadi Topik di Awal Kalimat',
+          bodyHtml:
+            '<p class="text-sm text-gray-700 leading-relaxed">Orang Indonesia sering menulis langsung dari terjemahan kata per kata: <code class="px-1.5 py-0.5 rounded bg-red-50 text-red-800">Study online is convenient</code>. Dalam bahasa Indonesia kalimat "Belajar daring itu praktis" sudah benar, tetapi dalam bahasa Inggris kata kerja dasar tidak boleh langsung menjadi subjek kalimat.</p>' +
+            '<div class="p-4 rounded-lg bg-gray-50 border border-gray-200 space-y-2 text-xs">' +
+              '<div class="font-semibold text-gray-900">Aturan Praktis Tanpa Istilah Rumit:</div>' +
+              '<p class="text-gray-700">Setiap kali kamu menaruh sebuah <strong>kegiatan/aktivitas</strong> di awal kalimat sebagai topik yang dibicarakan, tambahkan akhiran <strong>-ing</strong> pada kata kerjanya, lalu anggap kegiatan itu sebagai <strong>satu hal tunggal (pakai is / helps / makes)</strong>.</p>' +
+              '<div class="pt-1 space-y-1 font-mono">' +
+                '<div class="text-red-700">Kurang tepat : Study abroad give students new perspectives.</div>' +
+                '<div class="text-emerald-800 font-semibold">Sudah tepat  : Studying abroad gives students new perspectives.</div>' +
+              '</div>' +
+            '</div>',
+          checkPrompt: 'Pilih kalimat pembuka esai yang paling tepat secara tata bahasa ujian:',
+          options: [
+            { text: 'Reduce plastic waste requires cooperation from supermarkets.', ok: false, why: 'Kata kerja "Reduce" dipakai sebagai topik di awal kalimat sehingga wajib menjadi "Reducing".' },
+            { text: 'Reducing plastic waste requires cooperation from supermarkets.', ok: true, why: 'Tepat. Kegiatan "Reducing plastic waste" memakai akhiran -ing dan diikuti kata kerja tunggal "requires".' },
+            { text: 'Reducing plastic waste require cooperation from supermarkets.', ok: false, why: 'Meskipun ada kata "waste", intinya adalah satu kegiatan ("mengurangi sampah plastik"), sehingga kata kerjanya harus tunggal ("requires").' }
+          ]
+        },
+        listening: {
+          badge: 'TOEFL iBT / IELTS Campus Dialogue • Offline CPU TTS',
+          title: 'Diskusi Mahasiswa & Pustakawan tentang Akses Jurnal Riset',
+          question: 'Mengapa mahasiswa tersebut belum bisa mengunduh arsip jurnal ekonomi dari luar kampus?',
+          options: [
+            { text: 'Kartu perpustakaannya sudah melewati masa berlaku semester ini.', ok: false },
+            { text: 'Ia belum mengaktifkan akses jaringan VPN kampus pada akun mahasiswanya.', ok: true },
+            { text: 'Server jurnal tersebut sedang ditutup untuk pemeliharaan mingguan.', ok: false }
+          ],
+          transcript: '<strong>Student:</strong> Excuse me, I tried downloading articles from the economics archive at home last night, but every PDF link asked for an institutional payment.<br/><strong>Librarian:</strong> Ah, off-campus access requires signing in through the university VPN portal first. Once you activate VPN credentials in your student settings, full-text downloads work automatically.<br/><span class="text-gray-500">Inti Bahasa Sederhana: Mahasiswa gagal unduh PDF dari rumah karena belum login lewat portal VPN kampus.</span>'
+        },
+        reading: {
+          meta: 'Academic Reading • CEFR B2 (IELTS / TOEFL Aligned)',
+          title: 'Urban Micro-Forests and Heat Island Mitigation',
+          paragraphs: [
+            '[1] Dense metropolitan areas routinely experience temperatures several degrees higher than surrounding rural districts, a phenomenon driven by heat-absorbing asphalt and concrete. While large municipal parks remain valuable, acquiring expansive land parcels in historic city centers is rarely feasible.',
+            '[2] Consequently, urban planners have increasingly turned to pocket micro-forests—compact plots no larger than a tennis court planted densely with native tree species. Field measurements across European and East Asian cities indicate that multi-layered native canopies grow significantly faster than single-species street trees and lower adjacent sidewalk temperatures within three years.'
+          ],
+          gloss: '<strong>feasible</strong> = mungkin dilaksanakan secara nyata • <strong>consequently</strong> = akibatnya • <strong>adjacent</strong> = yang berada tepat di sebelahnya.',
+          question: 'Berdasarkan paragraf 2, apa keunggulan utama "micro-forest" dibanding penanaman pohon jalanan satu jenis?',
+          options: [
+            { text: 'Membutuhkan lahan seluas taman kota besar di pinggiran kota.', ok: false },
+            { text: 'Tumbuh jauh lebih cepat dan menurunkan suhu trotoar sekitar dalam 3 tahun.', ok: true },
+            { text: 'Menghilangkan seluruh kebutuhan aspal dan beton di pusat kota bersejarah.', ok: false }
+          ],
+          explanation: 'Kalimat terakhir paragraf 2 menyatakan kanopi berlapis dari spesies asli tumbuh jauh lebih cepat ("grow significantly faster") dan menurunkan suhu trotoar di sebelahnya dalam tiga tahun.'
+        },
+        writing: {
+          badge: 'TOEFL Academic Discussion / IELTS Writing Task 2',
+          prompt: 'Pertanyaan Diskusi: "Apakah kehadiran wajib di kelas kuliah masih diperlukan jika video rekaman kuliah sudah tersedia secara daring?" Tulis 3–4 kalimat pendapat beserta alasan utamamu.',
+          sample: 'I think study online from recorded video is helpful mainly because student can save ongkos perjalanan and review hard material at home.'
+        },
+        speaking: {
+          tag: 'IELTS Speaking Part 2 / TOEFL Structured Interview',
+          prompt: 'Ceritakan satu kebiasaan belajar baru yang membantumu memahami materi sulit dengan lebih efektif (jelaskan apa kebiasaannya dan mengapa itu berhasil).'
+        }
+      },
+
+      zh: {
+        kicker: 'Mandarin Certification Track • Official CLEC HSK 3.0 (Levels 1–9)',
+        welcomeTitle: 'Selamat sore, Ihsan. Mari lanjutkan penguatan HSK 3.0 Level 2 menuju Level 3.',
+        welcomeSub: 'Target aktif: Lulus HSK 3.0 Level 3 (1.000 kosakata kumulatif, 655 pengenalan Hanzi, + ujian Speaking terintegrasi). Fokus hari ini: urutan keterangan waktu & pembedaan Hanzi mirip.',
+        overallTag: 'HSK 3.0 Level 2+',
+        unitCode: 'HSK3-L2.06',
+        unitMeta: 'Struktur Kalimat & Hanzi • Estimasi 10 menit',
+        unitTitle: 'Urutan Subjek + Waktu + Lokasi serta Membedakan Huruf Kembar 买 dan 卖',
+        unitDesc: 'Panduan logis bagi penutur Indonesia disertai Pinyin, audio pelafalan, dan pembeda komponen huruf agar bebas salah pilih saat mengetik di ujian komputer HSK.',
+        weeklyMinutes: [25, 20, 30, 28, 35, 25, 22],
+        skills: [
+          { name: 'Pengenalan Hanzi (371/655)', level: 'HSK 3.0 Level 2+', pct: 68 },
+          { name: 'Listening & Pinyin Nada', level: 'HSK 3.0 Level 2', pct: 62 },
+          { name: 'Tata Bahasa & Penulisan', level: 'HSK 3.0 Level 2', pct: 58 },
+          { name: 'Speaking Terintegrasi', level: 'Persiapan HSK 3', pct: 55 }
+        ],
+        recommended: [
+          { title: 'Pembedaan Hanzi Homofon Ketik Pinyin: 买 (mǎi) vs 卖 (mài) & 昨 vs 作', tag: 'Kelemahan Terdeteksi (2x)', duration: '5 mnt', targetTab: 'grammar' },
+          { title: '3 Kartu Hanzi HSK 3.0 Jatuh Tempo (Pinyin + Audio + Komponen)', tag: 'Jadwal SRS Hari Ini', duration: '4 mnt', targetTab: 'srs' },
+          { title: 'Latihan Menulis & Menerjemahkan Rencana Akhir Pekan', tag: 'Silabus CLEC HSK 2-3', duration: '8 mnt', targetTab: 'writing' }
+        ],
+        upcomingExams: [
+          { id: 'hsk3', name: 'CLEC HSK 3.0 Level 3 CBT Simulation', meta: '12 mnt • Tanpa Pinyin + Listening' }
+        ],
+        srsDeckName: 'CLEC HSK 3.0 Official Cumulative Vocabulary (Hanzi + Pinyin)',
+        srsCards: [
+          {
+            level: 'HSK 3.0 Level 2 • 500 Kata Inti',
+            word: '休息',
+            pron: 'xiū xi  (Nada 1 Datar + Netral)',
+            example: '你工作太累了，应该在家好好休息。 (Nǐ gōngzuò tài lèi le, yīnggāi zài jiā hǎohǎo xiūxi.)',
+            meaning: 'Beristirahat',
+            note: 'Cara ingat komponen huruf 休: gabungan 亻(orang) di kiri + 木 (pohon) di kanan -> orang bersandar di pohon untuk beristirahat.'
+          },
+          {
+            level: 'HSK 3.0 Level 2 • Jebakan Ketik CBT',
+            word: '卖 vs 买',
+            pron: 'mài (Nada 4 Tegas) vs mǎi (Nada 3 Ayun)',
+            example: '这家商店不卖水果，我得去超市买。 (Zhè jiā shāngdiàn bù mài shuǐguǒ, wǒ děi qù chāoshì mǎi.)',
+            meaning: '卖 = Menjual  |  买 = Membeli',
+            note: 'Lihat bagian atas hurufnya: 卖 (menjual) memiliki tanda tambah 十 di atas kepala (punya stok lebih untuk dijual), sedangkan 买 (membeli) bagian atasnya polos.'
+          },
+          {
+            level: 'HSK 3.0 Level 3 • Penghubung Urutan',
+            word: '先……然后……',
+            pron: 'xiān ... ránhòu ...',
+            example: '我先做完作业，然后去打篮球。 (Wǒ xiān zuòwán zuòyè, ránhòu qù dǎ lánqiú.)',
+            meaning: 'Terlebih dahulu ..., kemudian/lalu ...',
+            note: 'Pola wajib dikuasai untuk menceritakan urutan rencana di ujian Speaking dan Writing HSK 3.'
+          }
+        ],
+        grammar: {
+          title: 'Aturan Emas Urutan Waktu & Tempat dalam Bahasa Mandarin',
+          bodyHtml:
+            '<p class="text-sm text-gray-700 leading-relaxed">Dalam bahasa Indonesia kita terbiasa menaruh waktu dan tempat di paling belakang: <em>"Saya membeli buku di toko kemarin."</em> Jika urutan itu diterjemahkan mentah ke Mandarin, kalimatnya menjadi salah secara ujian HSK.</p>' +
+            '<div class="p-4 rounded-lg bg-gray-50 border border-gray-200 space-y-2 text-xs">' +
+              '<div class="font-semibold text-gray-900">Rumus Tetap Bahasa Mandarin (Mudah Diingat):</div>' +
+              '<p class="text-gray-700"><strong>Siapa (Subjek) + Kapan (Waktu) + Di/Ke Mana (Lokasi) + Melakukan Apa (Aksi)</strong>.</p>' +
+              '<div class="pt-1 space-y-1 hanzi-text">' +
+                '<div class="text-red-700">Kurang tepat : 我买书在商店昨天。 (Urutan Indonesia)</div>' +
+                '<div class="text-emerald-800 font-semibold">Sudah tepat  : 我昨天去商店买书。 (Wǒ zuótiān qù shāngdiàn mǎi shū.)</div>' +
+              '</div>' +
+            '</div>',
+          checkPrompt: 'Pilih kalimat Mandarin yang benar untuk arti: "Besok saya belajar bahasa Mandarin di perpustakaan" (tanpa salah pilih Hanzi):',
+          options: [
+            { text: '我明天在图书馆学习中文。 (Wǒ míngtiān zài túshūguǎn xuéxí Zhōngwén.)', ok: true, why: 'Tepat: Subjek (我) + Waktu (明天 besok) + Lokasi (在图书馆 di perpustakaan) + Aksi (学习中文).' },
+            { text: '我学习中文在图书馆明天。', ok: false, why: 'Keterangan tempat (在图书馆) dan waktu (明天) tidak boleh ditaruh di belakang objek seperti bahasa Indonesia.' },
+            { text: '我名天在图书馆学习中文。', ok: false, why: 'Salah pilih Hanzi saat mengetik "mingtian": 名 (nama), seharusnya 明 (míng = terang/besok).' }
+          ]
+        },
+        listening: {
+          badge: 'CLEC HSK 3.0 Level 2–3 Listening • Offline CPU TTS',
+          title: 'Dialog Singkat Perubahan Jadwal Belajar Akhir Pekan',
+          question: 'Ke mana pembicara wanita akan pergi pada Sabtu pagi?',
+          options: [
+            { text: 'Ke toko buku dekat stasiun kereta.', ok: false },
+            { text: 'Ke perpustakaan kampus untuk berlatih ujian lisan.', ok: true },
+            { text: 'Tetap di rumah sepanjang pagi karena hujan.', ok: false }
+          ],
+          transcript: '<span class="hanzi-text"><strong>男：</strong>星期六上午我们去超市买东西，好吗？ (Xīngqīliù shàngwǔ wǒmen qù chāoshì mǎi dōngxi, hǎo ma?)<br/><strong>女：</strong>上午我要去学校图书馆练习汉语口语，下午再去吧。 (Shàngwǔ wǒ yào qù xuéxiào túshūguǎn liànxí Hànyǔ kǒuyǔ, xiàwǔ zài qù ba.)</span><br/><span class="text-gray-500">Arti: Sabtu pagi ia harus ke perpustakaan sekolah berlatih bicara Mandarin (口语 kǒuyǔ), dan mengajak ke supermarket sore harinya.</span>'
+        },
+        reading: {
+          meta: 'HSK 3.0 Level 3 Reading • Transisi Baca Tanpa Pinyin',
+          title: '周末的学习习惯 (Kebiasaan Belajar Akhir Pekan)',
+          paragraphs: [
+            '[1] 很多人到了周末喜欢睡到中午，觉得这样才是休息。其实，如果睡得太多，星期一上班或者上课的时候反而更容易觉得累。',
+            '[2] 我每个星期六早上都会先去公园跑步半个小时，然后回家吃早饭、复习一个小时的汉语生词。下午我就可以放心地跟朋友去看电影了。'
+          ],
+          gloss: '<strong>其实 (qíshí)</strong> = sebenarnya • <strong>反而 (fǎn\'ér)</strong> = malah/sebaliknya • <strong>复习 (fùxí)</strong> = mengulang pelajaran • <strong>生词 (shēngcí)</strong> = kosakata baru.',
+          question: 'Apa yang dilakukan penulis setiap Sabtu pagi sebelum pulang sarapan dan mengulang kosakata Mandarin?',
+          options: [
+            { text: 'Tidur sampai tengah hari supaya tidak lelah di hari Senin.', ok: false },
+            { text: 'Pergi berlari di taman selama setengah jam (跑步半个小时).', ok: true },
+            { text: 'Menonton film bersama teman-temannya.', ok: false }
+          ],
+          explanation: 'Paragraf 2 menyebutkan pola "先……然后……": terlebih dahulu pergi berlari di taman setengah jam (先去公园跑步半个小时), lalu pulang sarapan dan mengulang kosakata.'
+        },
+        writing: {
+          badge: 'CLEC HSK 3.0 Level 2–3 • Penyusunan Kalimat & Terjemahan',
+          prompt: 'Tulis 2–3 kalimat dalam bahasa Mandarin tentang apa yang kamu lakukan kemarin dan rencanamu belajar besok. (Jika lupa 1 kata Hanzi, boleh ketik bahasa Indonesia dulu untuk dibantu AI).',
+          sample: '我昨天在家休息得很好，terus pergi 卖水果。明天我打算在图书馆复习中文。'
+        },
+        speaking: {
+          tag: 'HSK 3.0 Level 3 Integrated Speaking (Wajib Mulai Level 3)',
+          prompt: '请用中文介绍一下你每天是怎么学习外语的。(Ceritakan dalam 3–4 kalimat Mandarin bagaimana cara kamu belajar bahasa asing setiap hari).'
+        }
+      }
+    };
+
+    var EXAM_BANK = {
+      toefl: {
+        title: 'ETS TOEFL iBT (2026 Format) — Mini Simulation',
+        durationSec: 720,
+        questions: [
+          {
+            type: 'mcq',
+            header: 'Adaptive Reading • Academic Notice & Synthesis',
+            audio: false,
+            stimulus: '<p class="font-semibold">Environmental Economics Seminar — Syllabus Update</p><p>Beginning Week 4, students must submit a concise 300-word critique of the assigned case study twenty-four hours prior to Friday\'s seminar. Late submissions will still receive written instructor feedback but will not count toward the seminar participation rubric, as instructors use early responses to structure group debates.</p>',
+            prompt: '1. Why does the department require case-study critiques a full day before Friday\'s seminar?',
+            options: [
+              'To give teaching assistants enough time to check formatting citations.',
+              'To allow instructors to organize seminar debates around student responses.',
+              'To replace the final written research paper at the end of the term.'
+            ],
+            correct: 1,
+            explain: 'Kalimat terakhir menyatakan pengajar memakai tanggapan awal mahasiswa untuk menyusun diskusi debat kelompok ("use early responses to structure group debates").'
+          },
+          {
+            type: 'mcq',
+            header: 'Campus Listening • Single-Play Audio Stimulus',
+            audio: true,
+            stimulus: '<p class="text-gray-600 text-xs">Putar rekaman audio di atas (1 kali putar). Tidak ada transkrip selama ujian berlangsung.</p>',
+            prompt: '2. Based on the academic advisor\'s announcement, what must transfer students complete before registering for upper-level laboratory courses?',
+            options: [
+              'Submit an equivalency verification form signed by the faculty coordinator.',
+              'Retake all introductory chemistry lectures regardless of prior credits.',
+              'Pay an additional laboratory equipment deposit at the bursar office.'
+            ],
+            correct: 0,
+            explain: 'Mahasiswa pindahan wajib menyerahkan formulir verifikasi penyetaraan SKS sebelum mengambil kelas laboratorium tingkat lanjut.'
+          },
+          {
+            type: 'text',
+            header: 'Writing for an Academic Discussion (10-Minute Rubric)',
+            audio: false,
+            stimulus: '<p><strong>Professor Chen:</strong> Many municipalities are considering congestion pricing—charging drivers a fee to enter busy downtown zones during peak hours. Do you support or oppose this policy?</p><p class="text-xs text-gray-600"><strong>Liam:</strong> It unfairly burdens commuters who live in suburbs without reliable train lines.<br/><strong> Maya:</strong> Fees reduce gridlock and fund cleaner electric buses for everyone.</p>',
+            prompt: '3. Write a clear academic response (at least 60–100 words) expressing and supporting your position in your own words.',
+            explain: 'Dinilai berdasarkan kejelasan klaim, pengembangan alasan spesifik, variasi kata penghubung, dan keakuratan tata bahasa.'
+          }
+        ]
+      },
+      ielts: {
+        title: 'IELTS Academic Computer-Delivered — Mini Simulation',
+        durationSec: 900,
+        questions: [
+          {
+            type: 'mcq',
+            header: 'IELTS Academic Reading • True / False / Not Given',
+            audio: false,
+            stimulus: '<p>Early nineteenth-century lighthouse lenses lost over seventy percent of their lamp light to dispersion. In 1822, French physicist Augustin-Jean Fresnel introduced stepped concentric glass rings that focused light into a intense horizontal beam visible more than twenty miles offshore, while weighing a fraction of traditional spherical mirrors.</p>',
+            prompt: '1. Statement: "Fresnel\'s stepped glass lens was heavier than earlier nineteenth-century lighthouse optical systems."',
+            options: [
+              'TRUE (Sesuai dengan informasi teks)',
+              'FALSE (Bertentangan langsung dengan informasi teks)',
+              'NOT GIVEN (Tidak ada informasi tentang beratnya di teks)'
+            ],
+            correct: 1,
+            explain: 'Teks secara eksplisit menyebut lensa Fresnel memiliki berat hanya sebagian kecil ("weighing a fraction") dibanding sistem lama, sehingga pernyataan bahwa ia lebih berat adalah FALSE.'
+          },
+          {
+            type: 'mcq',
+            header: 'IELTS Listening Section 3 • Research Project',
+            audio: true,
+            stimulus: '<p class="text-gray-600 text-xs">Dengarkan rekaman diskusi riset sekali putar, lalu pilih satu jawaban yang tepat.</p>',
+            prompt: '2. Which data-collection method did both students agree to drop from their survey?',
+            options: [
+              'Telephone interviews with small retail owners.',
+              'Unscheduled postal questionnaires.',
+              'On-site observation during weekend markets.'
+            ],
+            correct: 1,
+            explain: 'Dalam standar Section 3 IELTS, tingkat pengembalian kuesioner pos tanpa jadwal terlalu rendah sehingga disepakati dihapus.'
+          },
+          {
+            type: 'text',
+            header: 'IELTS Academic Writing Task 2 (Core Argument Paragraph)',
+            audio: false,
+            stimulus: '<p><strong>Topic:</strong> Some people argue that schools should prioritize practical financial and digital literacy over traditional literature and history. To what extent do you agree or disagree?</p>',
+            prompt: '3. Write an introduction and one well-developed body paragraph supporting your viewpoint (target 80–120 words).',
+            explain: 'Dinilai pada 4 kriteria resmi IELTS: Task Response, Coherence & Cohesion, Lexical Resource, dan Grammatical Range & Accuracy.'
+          }
+        ]
+      },
+      hsk3: {
+        title: 'CLEC HSK 3.0 Level 3 CBT — Official Simulation',
+        durationSec: 720,
+        questions: [
+          {
+            type: 'mcq',
+            header: 'HSK 3.0 Reading • Pemahaman Konteks Tanpa Pinyin',
+            audio: false,
+            stimulus: '<p class="text-base">小李原来在一家银行工作，虽然工资不错，但是每天加班到很晚。上个月他换了一份中学老师的工作，现在每天下午五点就能回家陪孩子。</p>',
+            prompt: '1. 根据这段话，小李现在的工作怎么样？',
+            options: [
+              '每天都要加班到很晚。',
+              '下午五点就可以下班回家。',
+              '在银行里教别人用电脑。'
+            ],
+            correct: 1,
+            explain: 'Kalimat kedua menjelaskan bahwa setelah pindah kerja menjadi guru sekolah menengah bulan lalu, sekarang jam 5 sore ia sudah bisa pulang menemani anaknya.'
+          },
+          {
+            type: 'mcq',
+            header: 'HSK 3.0 Listening • Audio Sekali Putar',
+            audio: true,
+            stimulus: '<p class="text-gray-600 text-xs">请听录音（仅播放一遍），然后选择正确答案。</p>',
+            prompt: '2. 男的为什么建议坐地铁去机场？',
+            options: [
+              '下午五点路上容易堵车，坐地铁更准时。',
+              '他今天忘了带开车的驾照。',
+              '机场离他们家只有五百米远。'
+            ],
+            correct: 0,
+            explain: 'Pada jam pulang kantor jalanan rawan macet (堵车 dǔchē), sehingga naik MRT (地铁 dìtiě) jauh lebih tepat waktu.'
+          },
+          {
+            type: 'text',
+            header: 'HSK 3.0 Level 3 Writing • Menyusun Paragraf Rencana (Hanzi)',
+            audio: false,
+            stimulus: '<p>请用“先……然后……”和“打算”写出两到三句话，介绍你下个星期的学习或者旅行计划。（不少于35个汉字）</p>',
+            prompt: '3. Ketik jawaban Hanzi Anda tanpa bantuan Pinyin:',
+            explain: 'Memeriksa ketepatan penggunaan kata 打算 (berencana), penghubung urutan 先……然后……, serta bebas salah ketik huruf homofon.'
+          }
+        ]
+      }
+    };
+
+    // Fallback for browsers without <dialog closedby="any"> support (Modern Web Guidance)
+    var sheetDialog = document.getElementById('answerSheetDialog');
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      sheetDialog.addEventListener('click', function (event) {
+        if (event.target !== sheetDialog) return;
+        var rect = sheetDialog.getBoundingClientRect();
+        var inside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!inside) sheetDialog.close();
+      });
+    }
+
+    // Keyboard Arrow Navigation on Learning Studio Subtabs
+    document.getElementById('learnSubTablist').addEventListener('keydown', function (e) {
+      var tabs = ['srs', 'grammar', 'listening', 'reading', 'writing', 'speaking'];
+      var i = tabs.indexOf(state.learnTab);
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        var nxt = tabs[(i + 1) % tabs.length];
+        selectLearnTab(nxt);
+        document.getElementById('subtab-' + nxt).focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var prv = tabs[(i - 1 + tabs.length) % tabs.length];
+        selectLearnTab(prv);
+        document.getElementById('subtab-' + prv).focus();
+      }
+    });
+
+    function notify(msg) {
+      var box = document.getElementById('statusToast');
+      document.getElementById('statusToastText').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._lexToast);
+      window._lexToast = setTimeout(function () {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function addStudyMinutes(mins, goalKey) {
+      state.dailyMinutes = Math.min(30, state.dailyMinutes + mins);
+      if (goalKey) state.goalsDone[goalKey] = true;
+      renderDashboard();
+    }
+
+    // =========================================================================
+    // NAVIGATION & TRACK SWITCHING
+    // =========================================================================
+    function switchTrack(track) {
+      state.track = track;
+      state.srsIndex = 0;
+
+      var activeCls = 'px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white text-gray-900 shadow-sm transition';
+      var idleCls = 'px-2.5 py-1.5 rounded-md text-xs font-medium text-gray-600 hover:text-gray-900 transition';
+      document.getElementById('sideLangEn').className = track === 'en' ? activeCls : idleCls;
+      document.getElementById('sideLangZh').className = track === 'zh' ? activeCls : idleCls;
+
+      document.getElementById('mobLangEn').className = track === 'en'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-gray-900 shadow-sm'
+        : 'px-2.5 py-1 rounded-md text-xs font-medium text-gray-600';
+      document.getElementById('mobLangZh').className = track === 'zh'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-gray-900 shadow-sm'
+        : 'px-2.5 py-1 rounded-md text-xs font-medium text-gray-600';
+
+      renderDashboard();
+      renderLearningStudio();
+    }
+
+    function navigateView(view) {
+      state.view = view;
+      var views = ['dashboard', 'learn', 'exam'];
+      for (var i = 0; i < views.length; i++) {
+        var v = views[i];
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        var deskBtn = document.getElementById('nav-' + v);
+        if (deskBtn) {
+          if (v === view) deskBtn.setAttribute('aria-current', 'page');
+          else deskBtn.removeAttribute('aria-current');
+        }
+        var mobBtn = document.getElementById('mob-nav-' + v);
+        if (mobBtn) {
+          mobBtn.className = 'flex flex-col items-center py-1 text-xs font-medium ' + (v === view ? 'text-[#1e3a5f]' : 'text-gray-500');
+        }
+      }
+      document.getElementById('nav-srs').removeAttribute('aria-current');
+      updateChromeVisibility();
+    }
+
+    function openLearnSubtab(tab) {
+      navigateView('learn');
+      selectLearnTab(tab);
+      if (tab === 'srs') {
+        document.getElementById('nav-learn').removeAttribute('aria-current');
+        document.getElementById('nav-srs').setAttribute('aria-current', 'page');
+      }
+    }
+
+    function resumePrimaryLesson() {
+      navigateView('learn');
+      selectLearnTab('grammar');
+    }
+
+    function updateChromeVisibility() {
+      var hideNav = (state.view === 'exam' && state.exam.active);
+      document.getElementById('desktopSidebar').classList.toggle('md:hidden', hideNav);
+      document.getElementById('mobileTopBar').classList.toggle('hidden', hideNav);
+      document.getElementById('mobileBottomNav').classList.toggle('hidden', hideNav);
+    }
+
+    // =========================================================================
+    // VIEW 1: DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      var d = TRACK_DATA[state.track];
+      document.getElementById('dashTrackKicker').textContent = d.kicker;
+      document.getElementById('dashWelcomeTitle').textContent = d.welcomeTitle;
+      document.getElementById('dashWelcomeSub').textContent = d.welcomeSub;
+      document.getElementById('overallProficiencyTag').textContent = d.overallTag;
+
+      document.getElementById('dailyGoalNumbers').textContent = state.dailyMinutes + ' / 30 mnt';
+      document.getElementById('dailyGoalBar').style.width = Math.round((state.dailyMinutes / 30) * 100) + '%';
+
+      document.getElementById('continueUnitCode').textContent = d.unitCode;
+      document.getElementById('continueModuleType').textContent = d.unitMeta;
+      document.getElementById('continueTitle').textContent = d.unitTitle;
+      document.getElementById('continueDesc').textContent = d.unitDesc;
+
+      // Recommended Exercises Rows
+      var recBox = document.getElementById('recommendedList');
+      recBox.innerHTML = '';
+      for (var i = 0; i < d.recommended.length; i++) {
+        (function (item) {
+          var row = document.createElement('div');
+          row.className = 'px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-gray-50 transition';
+          row.innerHTML =
+            '<div class="space-y-0.5 min-w-0">' +
+              '<div class="text-sm font-medium text-gray-900 hanzi-text">' + item.title + '</div>' +
+              '<div class="flex items-center gap-2 text-xs text-gray-500">' +
+                '<span class="text-amber-800 font-medium">' + item.tag + '</span>' +
+                '<span>•</span>' +
+                '<span class="tabular">' + item.duration + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:border-[#1e3a5f] text-xs font-medium text-gray-800 shrink-0 transition">Mulai Latihan</button>';
+          row.querySelector('button').onclick = function () {
+            openLearnSubtab(item.targetTab);
+          };
+          recBox.appendChild(row);
+        })(d.recommended[i]);
+      }
+
+      // Weekly SVG Analytics Bar Chart
+      var svg = document.getElementById('weeklyChartSvg');
+      var days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+      var vals = d.weeklyMinutes.slice();
+      vals[6] = state.dailyMinutes;
+      var sum = 0;
+      for (var k = 0; k < vals.length; k++) sum += vals[k];
+      document.getElementById('weeklyTotalMin').textContent = sum + ' mnt';
+
+      var maxVal = 45;
+      var svgHtml = '';
+      svgHtml += '<line x1="28" y1="20" x2="540" y2="20" stroke="#f3f4f6" stroke-width="1"/>';
+      svgHtml += '<line x1="28" y1="65" x2="540" y2="65" stroke="#f3f4f6" stroke-width="1"/>';
+      svgHtml += '<line x1="28" y1="115" x2="540" y2="115" stroke="#e5e7eb" stroke-width="1"/>';
+      svgHtml += '<text x="2" y="24" fill="#9ca3af" font-size="12">40m</text>';
+      svgHtml += '<text x="2" y="69" fill="#9ca3af" font-size="12">20m</text>';
+      for (var b = 0; b < vals.length; b++) {
+        var barH = Math.max(6, Math.round((vals[b] / maxVal) * 92));
+        var x = 58 + b * 68;
+        var y = 115 - barH;
+        var fill = (b === 6) ? '#15803d' : '#1e3a5f';
+        svgHtml += '<rect x="' + x + '" y="' + y + '" width="32" height="' + barH + '" rx="4" fill="' + fill + '"/>';
+        svgHtml += '<text x="' + (x + 16) + '" y="' + (y - 6) + '" text-anchor="middle" fill="#374151" font-size="12">' + vals[b] + '</text>';
+        svgHtml += '<text x="' + (x + 16) + '" y="136" text-anchor="middle" fill="#6b7280" font-size="12">' + days[b] + '</text>';
+      }
+      svg.innerHTML = svgHtml;
+
+      // Daily Goals Checklist
+      var goals = [
+        { key: 'srs', label: 'Selesaikan 3 kartu kosakata SRS jatuh tempo', tab: 'srs' },
+        { key: 'grammar', label: 'Pelajari 1 konsep tata bahasa & cek pemahaman', tab: 'grammar' },
+        { key: 'output', label: 'Kirim 1 latihan Writing atau Speaking terstruktur', tab: 'writing' }
+      ];
+      var doneCount = 0;
+      var gList = document.getElementById('dailyGoalsList');
+      gList.innerHTML = '';
+      for (var g = 0; g < goals.length; g++) {
+        var itemG = goals[g];
+        var isDone = state.goalsDone[itemG.key];
+        if (isDone) doneCount++;
+        var li = document.createElement('li');
+        li.className = 'flex items-start justify-between gap-2';
+        li.innerHTML =
+          '<span class="flex items-start gap-2 ' + (isDone ? 'text-gray-500 line-through' : 'text-gray-800') + '">' +
+            '<span class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ' + (isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-gray-300 bg-white') + '">' +
+              (isDone ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+            '</span>' +
+            '<span>' + itemG.label + '</span>' +
+          '</span>';
+        gList.appendChild(li);
+      }
+      document.getElementById('goalChecklistCount').textContent = doneCount + ' / 3 selesai';
+
+      // Skill Proficiency Breakdown
+      var skBox = document.getElementById('skillBreakdownList');
+      skBox.innerHTML = '';
+      for (var s = 0; s < d.skills.length; s++) {
+        var sk = d.skills[s];
+        var div = document.createElement('div');
+        div.className = 'space-y-1';
+        div.innerHTML =
+          '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-medium text-gray-800">' + sk.name + '</span>' +
+            '<span class="text-gray-500 tabular">' + sk.level + '</span>' +
+          '</div>' +
+          '<div class="w-full h-1.5 rounded-full bg-gray-100 overflow-hidden">' +
+            '<div class="h-full bg-[#1e3a5f]" style="width:' + sk.pct + '%"></div>' +
+          '</div>';
+        skBox.appendChild(div);
+      }
+
+      // Upcoming Mock Exams
+      var exBox = document.getElementById('upcomingExamsList');
+      exBox.innerHTML = '';
+      for (var m = 0; m < d.upcomingExams.length; m++) {
+        (function (ex) {
+          var card = document.createElement('div');
+          card.className = 'p-3 rounded-lg border border-gray-200 bg-gray-50 flex items-center justify-between gap-2';
+          card.innerHTML =
+            '<div class="min-w-0">' +
+              '<div class="text-xs font-semibold text-gray-900 truncate">' + ex.name + '</div>' +
+              '<div class="text-xs text-gray-500 tabular">' + ex.meta + '</div>' +
+            '</div>' +
+            '<button type="button" class="px-2.5 py-1.5 rounded-md bg-white border border-gray-200 hover:border-[#1e3a5f] text-xs font-medium text-gray-800 shrink-0">Uji</button>';
+          card.querySelector('button').onclick = function () {
+            navigateView('exam');
+            launchActiveExam(ex.id);
+          };
+          exBox.appendChild(card);
+        })(d.upcomingExams[m]);
+      }
+    }
+
+    // =========================================================================
+    // VIEW 2: LEARNING STUDIO RENDERING & INTERACTIONS
+    // =========================================================================
+    function selectLearnTab(tab) {
+      state.learnTab = tab;
+      var tabs = ['srs', 'grammar', 'listening', 'reading', 'writing', 'speaking'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var btn = document.getElementById('subtab-' + t);
+        var panel = document.getElementById('learn-panel-' + t);
+        var sel = (t === tab);
+        btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+        btn.setAttribute('tabindex', sel ? '0' : '-1');
+        if (sel) {
+          panel.removeAttribute('hidden');
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+    }
+
+    function renderLearningStudio() {
+      var d = TRACK_DATA[state.track];
+      document.getElementById('learnHeaderKicker').textContent = d.kicker;
+
+      // 1. SRS Flashcard
+      renderSrsCard();
+
+      // 2. Grammar Lesson
+      var gArt = document.getElementById('grammarArticleBox');
+      gArt.innerHTML =
+        '<div class="text-xs font-medium uppercase tracking-wider text-gray-500">Micro-Grammar Guide</div>' +
+        '<h2 class="text-lg font-semibold text-gray-900">' + d.grammar.title + '</h2>' +
+        d.grammar.bodyHtml;
+
+      var gChk = document.getElementById('grammarCheckBox');
+      gChk.innerHTML =
+        '<div class="text-xs font-medium uppercase tracking-wider text-gray-500">Cek Pemahaman Cepat</div>' +
+        '<p class="text-sm font-medium text-gray-900">' + d.grammar.checkPrompt + '</p>' +
+        '<div id="grammarOptionsWrap" class="space-y-2"></div>' +
+        '<div id="grammarFeedbackMsg" class="hidden p-3.5 rounded-lg border text-xs leading-relaxed"></div>';
+
+      var gOptWrap = gChk.querySelector('#grammarOptionsWrap');
+      for (var i = 0; i < d.grammar.options.length; i++) {
+        (function (opt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-full text-left p-3 rounded-lg border border-gray-200 hover:border-[#1e3a5f] text-xs text-gray-800 hanzi-text transition';
+          b.textContent = opt.text;
+          b.onclick = function () {
+            var fb = document.getElementById('grammarFeedbackMsg');
+            fb.className = 'p-3.5 rounded-lg border text-xs leading-relaxed ' +
+              (opt.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900');
+            fb.textContent = opt.why;
+            fb.classList.remove('hidden');
+            if (opt.ok) addStudyMinutes(3, 'grammar');
+          };
+          gOptWrap.appendChild(b);
+        })(d.grammar.options[i]);
+      }
+
+      // 3. Listening
+      document.getElementById('listenBadge').textContent = d.listening.badge;
+      document.getElementById('listenTitle').textContent = d.listening.title;
+      document.getElementById('listenTranscriptBox').innerHTML = d.listening.transcript;
+      document.getElementById('listenTranscriptBox').classList.add('hidden');
+      var lQ = document.getElementById('listenQuestionArea');
+      lQ.innerHTML = '<p class="text-sm font-medium text-gray-900">' + d.listening.question + '</p><div class="space-y-2" id="listenOpts"></div><div id="listenFb" class="hidden p-3 rounded-lg text-xs"></div>';
+      var lOpts = lQ.querySelector('#listenOpts');
+      for (var j = 0; j < d.listening.options.length; j++) {
+        (function (opt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-full text-left p-3 rounded-lg border border-gray-200 hover:border-[#1e3a5f] text-xs text-gray-800 transition';
+          b.textContent = opt.text;
+          b.onclick = function () {
+            var fb = document.getElementById('listenFb');
+            fb.className = 'p-3 rounded-lg border text-xs ' + (opt.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900');
+            fb.textContent = opt.ok ? 'Benar. Kamu menangkap alasan kunci di dalam dialog dengan tepat.' : 'Kurang tepat. Coba putar ulang dengan kecepatan 0.85x atau buka transkrip di bawah untuk melihat kata kuncinya.';
+            fb.classList.remove('hidden');
+          };
+          lOpts.appendChild(b);
+        })(d.listening.options[j]);
+      }
+
+      // 4. Reading Split-Pane
+      document.getElementById('readingMeta').textContent = d.reading.meta;
+      document.getElementById('readingTitle').textContent = d.reading.title;
+      var rBody = document.getElementById('readingBody');
+      rBody.innerHTML = '';
+      for (var p = 0; p < d.reading.paragraphs.length; p++) {
+        var para = document.createElement('p');
+        para.textContent = d.reading.paragraphs[p];
+        rBody.appendChild(para);
+      }
+      document.getElementById('readingGlossBox').innerHTML = d.reading.gloss;
+      document.getElementById('readingGlossBox').classList.add('hidden');
+
+      var rQuiz = document.getElementById('readingQuizBox');
+      rQuiz.innerHTML =
+        '<div class="text-xs font-medium uppercase tracking-wider text-gray-500">Comprehension Check</div>' +
+        '<p class="text-sm font-medium text-gray-900">' + d.reading.question + '</p>' +
+        '<div id="readingOpts" class="space-y-2"></div>' +
+        '<div id="readingFb" class="hidden p-3.5 rounded-lg border text-xs leading-relaxed"></div>';
+      var rOpts = rQuiz.querySelector('#readingOpts');
+      for (var r = 0; r < d.reading.options.length; r++) {
+        (function (opt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-full text-left p-3 rounded-lg border border-gray-200 hover:border-[#1e3a5f] text-xs text-gray-800 transition';
+          b.textContent = opt.text;
+          b.onclick = function () {
+            var fb = document.getElementById('readingFb');
+            fb.className = 'p-3.5 rounded-lg border text-xs leading-relaxed ' + (opt.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900');
+            fb.textContent = (opt.ok ? 'Tepat. ' : 'Periksa kembali paragraf 2. ') + d.reading.explanation;
+            fb.classList.remove('hidden');
+          };
+          rOpts.appendChild(b);
+        })(d.reading.options[r]);
+      }
+
+      // 5. Writing
+      document.getElementById('writingTaskBadge').textContent = d.writing.badge;
+      document.getElementById('writingPromptText').textContent = d.writing.prompt;
+      document.getElementById('writingInput').value = '';
+      document.getElementById('writingCountNum').textContent = '0';
+      document.getElementById('writingIdleState').classList.remove('hidden');
+      document.getElementById('writingLoadingState').classList.add('hidden');
+      document.getElementById('writingResultState').classList.add('hidden');
+
+      // 6. Speaking
+      document.getElementById('speakingTaskTag').textContent = d.speaking.tag;
+      document.getElementById('speakingPromptTitle').textContent = d.speaking.prompt;
+      document.getElementById('speakingResultBox').classList.add('hidden');
+    }
+
+    // SRS Functions
+    function renderSrsCard() {
+      var cards = TRACK_DATA[state.track].srsCards;
+      var remaining = cards.length - state.srsIndex;
+      document.getElementById('sidebarSrsBadge').textContent = '' + Math.max(0, remaining);
+
+      if (state.srsIndex >= cards.length) {
+        document.getElementById('srsActiveContainer').classList.add('hidden');
+        document.getElementById('srsEmptyState').classList.remove('hidden');
+        addStudyMinutes(4, 'srs');
+        return;
+      }
+
+      document.getElementById('srsActiveContainer').classList.remove('hidden');
+      document.getElementById('srsEmptyState').classList.add('hidden');
+
+      var c = cards[state.srsIndex];
+      document.getElementById('srsDeckLabel').textContent = TRACK_DATA[state.track].srsDeckName;
+      document.getElementById('srsQueueCounter').textContent = 'Kartu ' + (state.srsIndex + 1) + ' dari ' + cards.length + ' jatuh tempo';
+      document.getElementById('srsLevelTag').textContent = c.level;
+      document.getElementById('srsFrontWord').textContent = c.word;
+      document.getElementById('srsPronunciation').textContent = c.pron;
+      document.getElementById('srsExampleSentence').textContent = c.example;
+      document.getElementById('srsMeaningId').textContent = c.meaning;
+      document.getElementById('srsLaymanNote').textContent = c.note;
+
+      document.getElementById('srsBackArea').classList.add('hidden');
+      document.getElementById('srsRevealBtnWrap').classList.remove('hidden');
+      document.getElementById('srsRateBtnsWrap').classList.add('hidden');
+    }
+
+    function revealSrsCard() {
+      document.getElementById('srsBackArea').classList.remove('hidden');
+      document.getElementById('srsRevealBtnWrap').classList.add('hidden');
+      document.getElementById('srsRateBtnsWrap').classList.remove('hidden');
+    }
+
+    function rateSrsCard(rating) {
+      state.srsIndex += 1;
+      renderSrsCard();
+      notify('Jadwal pengulangan kartu disimpan ke database lokal lexxora.db (' + rating + ').');
+    }
+
+    function resetSrsDemo() {
+      state.srsIndex = 0;
+      renderSrsCard();
+    }
+
+    function playPronunciation(source) {
+      var label = state.track === 'en' ? 'English Native Audio (Piper ONNX CPU)' : 'Mandarin Standard Tone Audio (Kokoro CPU)';
+      notify('Memutar pelafalan ' + label + ' — 0 MB beban VRAM.');
+    }
+
+    // Listening Player Functions
+    function setAudioSpeed(spd) {
+      state.audioSpeed = spd;
+      var active = 'px-2 py-1 rounded border border-[#1e3a5f] bg-[#eef2f6] text-[#1e3a5f] font-medium';
+      var idle = 'px-2 py-1 rounded border border-gray-200 text-gray-600 font-medium';
+      document.getElementById('speedSlowBtn').className = spd === '0.85x' ? active : idle;
+      document.getElementById('speedNormBtn').className = spd === '1.0x' ? active : idle;
+      notify('Kecepatan pemutar audio diatur ke ' + spd + '.');
+    }
+
+    function toggleListeningAudio() {
+      state.listeningPlaying = !state.listeningPlaying;
+      var icon = document.getElementById('listenPlayIcon');
+      if (state.listeningPlaying) {
+        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+        state.listeningTimer = setInterval(function () {
+          state.listeningProgress = Math.min(100, state.listeningProgress + 8);
+          document.getElementById('listenProgressFill').style.width = state.listeningProgress + '%';
+          var sec = Math.round((state.listeningProgress / 100) * 38);
+          document.getElementById('listenTimeCurrent').textContent = '00:' + (sec < 10 ? '0' + sec : sec);
+          if (state.listeningProgress >= 100) {
+            clearInterval(state.listeningTimer);
+            state.listeningPlaying = false;
+            state.listeningProgress = 0;
+            icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+          }
+        }, 400);
+      } else {
+        clearInterval(state.listeningTimer);
+        icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      }
+    }
+
+    function toggleListeningTranscript() {
+      document.getElementById('listenTranscriptBox').classList.toggle('hidden');
+    }
+
+    function toggleReadingGloss() {
+      document.getElementById('readingGlossBox').classList.toggle('hidden');
+    }
+
+    // Writing Practice Functions
+    function updateWritingCount() {
+      var val = document.getElementById('writingInput').value.trim();
+      if (!val) {
+        document.getElementById('writingCountNum').textContent = '0';
+        return;
+      }
+      var n = state.track === 'en' ? val.split(/\s+/).length : val.replace(/\s+/g, '').length;
+      document.getElementById('writingCountNum').textContent = '' + n;
+    }
+
+    function loadSampleWriting() {
+      document.getElementById('writingInput').value = TRACK_DATA[state.track].writing.sample;
+      updateWritingCount();
+    }
+
+    function evaluateWritingPractice() {
+      var area = document.getElementById('writingInput');
+      if (!area.value.trim()) loadSampleWriting();
+
+      document.getElementById('writingIdleState').classList.add('hidden');
+      document.getElementById('writingResultState').classList.add('hidden');
+      document.getElementById('writingLoadingState').classList.remove('hidden');
+
+      setTimeout(function () {
+        document.getElementById('writingLoadingState').classList.add('hidden');
+        var res = document.getElementById('writingResultState');
+        if (state.track === 'en') {
+          res.innerHTML =
+            '<div class="p-3 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">' +
+              '<span class="font-medium text-gray-700">Estimasi Rubrik Saat Ini</span>' +
+              '<span class="font-semibold text-gray-900 tabular">IELTS Band 5.5 • TOEFL iBT 3.5 (~68)</span>' +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<div class="font-semibold text-gray-900">Perbaikan Utama (Bahasa Sederhana):</div>' +
+              '<div class="p-3 rounded-lg border border-gray-200 space-y-1">' +
+                '<div><strong>1. Topik Kegiatan di Awal:</strong> Ubah <code>study online</code> menjadi <strong><code>studying online</code></strong> karena kegiatan tersebut menjadi pokok bahasan kalimat.</div>' +
+                '<div><strong>2. Padanan Akademik ("ongkos perjalanan"):</strong> Gunakan <strong><code>commuting expenses</code></strong>, serta tambahkan <code>-s</code> pada <strong><code>students</code></strong> karena merujuk mahasiswa secara umum.</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">' +
+              '<div class="font-semibold">Contoh Revisi Setara Band 6.5 / TOEFL 4.5:</div>' +
+              '<p>"In my view, studying online through recorded lectures is beneficial mainly because students can save commuting expenses and review complex material at their own pace at home."</p>' +
+            '</div>';
+        } else {
+          res.innerHTML =
+            '<div class="p-3 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-between">' +
+              '<span class="font-medium text-gray-700">Kesesuaian Silabus CLEC</span>' +
+              '<span class="font-semibold text-gray-900 tabular">HSK 3.0 Level 2+ (Siap ke Level 3)</span>' +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<div class="font-semibold text-gray-900">Perbaikan Utama (Bahasa Sederhana):</div>' +
+              '<div class="p-3 rounded-lg border border-gray-200 space-y-1 hanzi-text">' +
+                '<div><strong>1. Padanan "terus pergi":</strong> Gunakan penghubung urutan HSK 2-3 <strong><code>然后去 (ránhòu qù)</code></strong>.</div>' +
+                '<div><strong>2. Koreksi Huruf Kembar:</strong> Kamu memilih <code>卖 (mài = menjual)</code>. Untuk arti membeli buah, pilih <strong><code>买 (mǎi)</code></strong> yang bagian atasnya tanpa tanda 十.</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1 hanzi-text">' +
+              '<div class="font-semibold">Kalimat Revisi Standar HSK 3:</div>' +
+              '<p>我昨天在家休息得很好，然后去超市买水果。明天我打算在图书馆复习中文。</p>' +
+            '</div>';
+        }
+        res.classList.remove('hidden');
+        addStudyMinutes(5, 'output');
+      }, 550);
+    }
+
+    // Speaking Coach Functions
+    function toggleSpeakingRecord() {
+      var btnText = document.getElementById('btnRecordText');
+      var statusLbl = document.getElementById('speakingStateLabel');
+      var resBox = document.getElementById('speakingResultBox');
+
+      if (!state.speakingRecording) {
+        state.speakingRecording = true;
+        btnText.textContent = 'Hentikan & Analisis Rekaman';
+        statusLbl.textContent = 'Sedang merekam mikrofon... (00:04 • Berbicaralah dengan tenang)';
+        resBox.classList.add('hidden');
+      } else {
+        state.speakingRecording = false;
+        btnText.textContent = 'Mulai Rekam Jawaban';
+        statusLbl.textContent = 'Memproses transkrip suara via faster-whisper (CPU int8)...';
+        setTimeout(function () {
+          statusLbl.textContent = 'Evaluasi Selesai • Tempo Bicara: 118 kata/menit (Stabil)';
+          if (state.track === 'en') {
+            resBox.innerHTML =
+              '<div class="p-3 rounded-lg bg-gray-50 border border-gray-200">' +
+                '<div class="font-semibold text-gray-900">Transkrip Suara Kamu:</div>' +
+                '<p class="text-gray-700 mt-0.5">"One habit that really helps me is summarizing each chapter in my own words right after reading, mainly because it shows which parts I still do not understand."</p>' +
+              '</div>' +
+              '<div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">' +
+                '<strong>Analisis Speaking (Estimasi Band 6.5):</strong> Pelafalan kata kunci jelas, tidak ada jeda panjang di tengah kalimat, dan penggunaan penghubung <code>mainly because</code> membuat alur penjelasan terdengar runtut.' +
+              '</div>';
+          } else {
+            resBox.innerHTML =
+              '<div class="p-3 rounded-lg bg-gray-50 border border-gray-200 hanzi-text">' +
+                '<div class="font-semibold text-gray-900">Transkrip Suara Kamu:</div>' +
+                '<p class="text-gray-700 mt-0.5">我每天早上先听十分钟汉语录音，然后大声跟读三次。</p>' +
+              '</div>' +
+              '<div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">' +
+                '<strong>Analisis Speaking HSK 3:</strong> Nada ke-3 pada <code>每 (měi)</code> dan pola urutan <code>先……然后……</code> terdengar jelas dan natural.' +
+              '</div>';
+          }
+          resBox.classList.remove('hidden');
+          addStudyMinutes(5, 'output');
+        }, 500);
+      }
+    }
+
+    // =========================================================================
+    // VIEW 3: DISTRACTION-FREE EXAMINATION SUITE
+    // =========================================================================
+    function launchActiveExam(examType) {
+      var cfg = EXAM_BANK[examType];
+      state.exam.active = true;
+      state.exam.type = examType;
+      state.exam.qIndex = 0;
+      state.exam.secondsLeft = cfg.durationSec;
+      state.exam.audioUsed = false;
+      state.exam.answers = {};
+      state.exam.bookmarks = {};
+
+      document.getElementById('examLobby').classList.add('hidden');
+      document.getElementById('examResultsView').classList.add('hidden');
+      document.getElementById('examActiveShell').classList.remove('hidden');
+      document.getElementById('activeExamTitle').textContent = cfg.title;
+
+      updateChromeVisibility();
+      renderActiveExamQuestion();
+
+      clearInterval(state.exam.timerId);
+      updateExamTimerDisplay();
+      state.exam.timerId = setInterval(function () {
+        if (state.exam.secondsLeft > 0) {
+          state.exam.secondsLeft--;
+          updateExamTimerDisplay();
+        } else {
+          finishActiveExam();
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerDisplay() {
+      var m = Math.floor(state.exam.secondsLeft / 60);
+      var s = state.exam.secondsLeft % 60;
+      var txt = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+      document.getElementById('activeExamTimer').textContent = txt;
+      var chip = document.getElementById('examTimerChip');
+      if (state.exam.secondsLeft < 120) {
+        chip.className = 'px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-900 tabular flex items-center gap-1.5';
+      } else {
+        chip.className = 'px-3 py-1.5 rounded-lg bg-gray-100 border border-gray-200 text-xs font-semibold text-gray-900 tabular flex items-center gap-1.5';
+      }
+    }
+
+    function exitExamToLobby() {
+      clearInterval(state.exam.timerId);
+      state.exam.active = false;
+      document.getElementById('examActiveShell').classList.add('hidden');
+      document.getElementById('examResultsView').classList.add('hidden');
+      document.getElementById('examLobby').classList.remove('hidden');
+      updateChromeVisibility();
+    }
+
+    function renderActiveExamQuestion() {
+      var cfg = EXAM_BANK[state.exam.type];
+      var idx = state.exam.qIndex;
+      var q = cfg.questions[idx];
+      var total = cfg.questions.length;
+
+      document.getElementById('activeExamProgressText').textContent = 'Soal ' + (idx + 1) + ' dari ' + total;
+      document.getElementById('activeExamProgressBar').style.width = Math.round(((idx + 1) / total) * 100) + '%';
+
+      // Question Nav Pills
+      var pills = document.getElementById('examQuestionNavPills');
+      pills.innerHTML = '';
+      for (var i = 0; i < total; i++) {
+        (function (qNum) {
+          var answered = state.exam.answers[qNum] !== undefined && state.exam.answers[qNum] !== '';
+          var flagged = !!state.exam.bookmarks[qNum];
+          var isCur = (qNum === idx);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var cls = 'w-8 h-8 rounded-lg text-xs font-semibold tabular border transition ';
+          if (isCur) cls += 'bg-[#1e3a5f] text-white border-[#1e3a5f]';
+          else if (flagged) cls += 'bg-amber-50 text-amber-900 border-amber-300';
+          else if (answered) cls += 'bg-emerald-50 text-emerald-900 border-emerald-200';
+          else cls += 'bg-white text-gray-700 border-gray-200 hover:bg-gray-100';
+          btn.className = cls;
+          btn.textContent = (qNum + 1) + (flagged ? '*' : '');
+          btn.onclick = function () {
+            state.exam.qIndex = qNum;
+            renderActiveExamQuestion();
+          };
+          pills.appendChild(btn);
+        })(i);
+      }
+
+      // Bookmark state
+      var isBookmarked = !!state.exam.bookmarks[idx];
+      document.getElementById('bookmarkBtnLabel').textContent = isBookmarked ? 'Ditandai untuk Tinjauan' : 'Tandai Soal (Bookmark)';
+
+      // Stimulus & Audio
+      document.getElementById('examStimulusHeader').textContent = q.header;
+      document.getElementById('examStimulusBody').innerHTML = q.stimulus;
+      var audWidget = document.getElementById('examAudioWidget');
+      if (q.audio) {
+        audWidget.classList.remove('hidden');
+        var audBtn = document.getElementById('examAudioPlayBtn');
+        audBtn.textContent = state.exam.audioUsed ? 'Audio Telah Diputar' : 'Putar Audio';
+        audBtn.disabled = state.exam.audioUsed;
+        audBtn.className = state.exam.audioUsed
+          ? 'px-3 py-1.5 rounded-lg bg-gray-200 text-gray-500 text-xs font-medium cursor-not-allowed'
+          : 'px-3 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium';
+      } else {
+        audWidget.classList.add('hidden');
+      }
+
+      // Question & Options / Textarea
+      document.getElementById('examQuestionPrompt').textContent = q.prompt;
+      var ansBox = document.getElementById('examAnswerContainer');
+      ansBox.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        for (var o = 0; o < q.options.length; o++) {
+          (function (optIdx) {
+            var chosen = state.exam.answers[idx] === optIdx;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left p-3.5 rounded-lg border text-xs sm:text-sm hanzi-text transition flex items-start gap-3 ' +
+              (chosen ? 'border-[#1e3a5f] bg-[#eef2f6] text-gray-900 font-medium' : 'border-gray-200 bg-white text-gray-800 hover:bg-gray-50');
+            var letter = ['A', 'B', 'C', 'D'][optIdx];
+            btn.innerHTML = '<span class="font-semibold tabular">' + letter + '.</span><span>' + q.options[optIdx] + '</span>';
+            btn.onclick = function () {
+              state.exam.answers[idx] = optIdx;
+              renderActiveExamQuestion();
+            };
+            ansBox.appendChild(btn);
+          })(o);
+        }
+      } else {
+        var ta = document.createElement('textarea');
+        ta.rows = 7;
+        ta.className = 'w-full rounded-lg border border-gray-300 bg-white p-3.5 text-sm text-gray-900 hanzi-text focus:border-[#1e3a5f]';
+        ta.placeholder = 'Ketik jawaban esai ujian Anda di sini...';
+        ta.value = state.exam.answers[idx] || '';
+        ta.oninput = function () {
+          state.exam.answers[idx] = ta.value;
+        };
+        ansBox.appendChild(ta);
+      }
+
+      document.getElementById('btnPrevQ').disabled = (idx === 0);
+      document.getElementById('btnPrevQ').className = idx === 0
+        ? 'px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-medium text-gray-400 cursor-not-allowed'
+        : 'px-3.5 py-2 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50';
+      document.getElementById('btnNextQ').textContent = (idx === total - 1) ? 'Tinjau Answer Sheet' : 'Soal Berikutnya';
+    }
+
+    function stepExamQuestion(delta) {
+      var cfg = EXAM_BANK[state.exam.type];
+      var next = state.exam.qIndex + delta;
+      if (next >= cfg.questions.length) {
+        openAnswerSheetModal();
+        return;
+      }
+      if (next >= 0) {
+        state.exam.qIndex = next;
+        renderActiveExamQuestion();
+      }
+    }
+
+    function toggleExamBookmark() {
+      var idx = state.exam.qIndex;
+      state.exam.bookmarks[idx] = !state.exam.bookmarks[idx];
+      renderActiveExamQuestion();
+    }
+
+    function playExamStimulusAudio() {
+      if (state.exam.audioUsed) return;
+      state.exam.audioUsed = true;
+      document.getElementById('examAudioStatus').textContent = 'Audio selesai diputar (1/1 kesempatan terpakai).';
+      renderActiveExamQuestion();
+      notify('Audio Listening ujian diputar melalui Offline CPU TTS.');
+    }
+
+    function openAnswerSheetModal() {
+      var cfg = EXAM_BANK[state.exam.type];
+      var grid = document.getElementById('answerSheetGrid');
+      grid.innerHTML = '';
+      for (var i = 0; i < cfg.questions.length; i++) {
+        (function (qIdx) {
+          var ans = state.exam.answers[qIdx];
+          var hasAns = ans !== undefined && ans !== '';
+          var flag = !!state.exam.bookmarks[qIdx];
+          var row = document.createElement('div');
+          row.className = 'p-3 rounded-lg border border-gray-200 flex items-center justify-between gap-2';
+          row.innerHTML =
+            '<div>' +
+              '<span class="font-semibold text-gray-900 tabular">Soal ' + (qIdx + 1) + '</span>' +
+              (flag ? ' <span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800">Bookmarked</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="' + (hasAns ? 'text-emerald-700 font-medium' : 'text-gray-400') + '">' + (hasAns ? 'Terjawab' : 'Belum dijawab') + '</span>' +
+              '<button type="button" class="px-2 py-1 rounded border border-gray-200 text-gray-700 hover:bg-gray-50">Buka</button>' +
+            '</div>';
+          row.querySelector('button').onclick = function () {
+            state.exam.qIndex = qIdx;
+            sheetDialog.close();
+            renderActiveExamQuestion();
+          };
+          grid.appendChild(row);
+        })(i);
+      }
+      sheetDialog.showModal();
+    }
+
+    function finishActiveExam() {
+      clearInterval(state.exam.timerId);
+      state.exam.active = false;
+      document.getElementById('examActiveShell').classList.add('hidden');
+      updateChromeVisibility();
+
+      var cfg = EXAM_BANK[state.exam.type];
+      var mcqCorrect = 0;
+      var mcqTotal = 0;
+      var reviewRowsHtml = '';
+
+      for (var i = 0; i < cfg.questions.length; i++) {
+        var q = cfg.questions[i];
+        var userAns = state.exam.answers[i];
+        var statusBadge = '';
+        if (q.type === 'mcq') {
+          mcqTotal++;
+          var ok = (userAns === q.correct);
+          if (ok) mcqCorrect++;
+          statusBadge = ok
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">Benar</span>'
+            : '<span class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-medium">Perlu Perbaikan</span>';
+        } else {
+          var written = (userAns && userAns.trim().length > 15);
+          statusBadge = written
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">Dinilai Rubrik</span>'
+            : '<span class="px-2 py-0.5 rounded bg-gray-100 border border-gray-200 text-gray-600 font-medium">Kosong / Terlalu Pendek</span>';
+        }
+
+        reviewRowsHtml +=
+          '<div class="p-4 space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+              '<span class="font-semibold text-gray-900">' + q.header + '</span>' +
+              statusBadge +
+            '</div>' +
+            '<p class="text-xs text-gray-800 hanzi-text">' + q.prompt + '</p>' +
+            '<p class="text-xs text-gray-600 leading-relaxed"><strong>Pembahasan:</strong> ' + q.explain + '</p>' +
+          '</div>';
+      }
+
+      var spentSec = cfg.durationSec - state.exam.secondsLeft;
+      var spentMin = Math.max(1, Math.round(spentSec / 60));
+      var headlineScore = state.exam.type === 'toefl'
+        ? 'Band 4.5 / 6.0 (Konversi ~86 / 120)'
+        : (state.exam.type === 'ielts' ? 'Estimated Band 6.5 / 9.0' : 'HSK 3.0 Level 3 — 255 / 300 (Lulus)');
+
+      var resView = document.getElementById('examResultsView');
+      resView.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-200">' +
+          '<div>' +
+            '<div class="text-xs font-medium uppercase tracking-wider text-gray-500">Hasil Simulasi &amp; Analisis Performa</div>' +
+            '<h1 class="text-xl font-semibold text-gray-900 mt-0.5">' + cfg.title + '</h1>' +
+          '</div>' +
+          '<div class="flex items-center gap-2">' +
+            '<button type="button" onclick="exitExamToLobby()" class="px-3.5 py-2 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50">Daftar Paket Ujian</button>' +
+            '<button type="button" onclick="navigateView(\'learn\')" class="px-3.5 py-2 rounded-lg bg-[#1e3a5f] text-white text-xs font-medium">Latih Topik Lemah</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">' +
+          '<div class="p-4 rounded-xl bg-white border border-gray-200"><div class="text-xs text-gray-500">Estimasi Skor Resmi</div><div class="text-base font-semibold text-gray-900 mt-1 tabular">' + headlineScore + '</div></div>' +
+          '<div class="p-4 rounded-xl bg-white border border-gray-200"><div class="text-xs text-gray-500">Ketepatan Soal Objektif</div><div class="text-base font-semibold text-gray-900 mt-1 tabular">' + mcqCorrect + ' / ' + mcqTotal + ' Benar</div></div>' +
+          '<div class="p-4 rounded-xl bg-white border border-gray-200"><div class="text-xs text-gray-500">Durasi Pengerjaan</div><div class="text-base font-semibold text-gray-900 mt-1 tabular">' + spentMin + ' menit</div></div>' +
+        '</div>' +
+        '<div class="rounded-xl bg-white border border-gray-200 overflow-hidden">' +
+          '<div class="px-4 py-3 border-b border-gray-200 text-xs font-semibold text-gray-900">Tinjauan Jawaban &amp; Penjelasan Ramah Pemula</div>' +
+          '<div class="divide-y divide-gray-200">' + reviewRowsHtml + '</div>' +
+        '</div>';
+
+      resView.classList.remove('hidden');
+      addStudyMinutes(8);
+    }
+
+    // Initialize Application
+    switchTrack('en');
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Large offline AI runtimes & Hugging Face models (download via setup_env.bat)
+bin/
+models/
+*.gguf
+*.onnx
+*.onnx.json
+*.bin
+
+# Local runtime database, audio cache & logs
+data/audio_cache/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.log
+
+# Secrets, tokens & environment files
+.env
+.env.*
+*token*
+*.key
+*.pem
+credentials.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
